@@ -1,0 +1,3191 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kasugalibgroup.github.io/KasugaLib-Documentation/guides/testkit/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+          <link rel="alternate" href="../../en/guides/testkit/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Testkit 游戏内测试 - KasugaLibNext 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testkit-游戏内测试" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="KasugaLibNext 文档" class="md-header__button md-logo" aria-label="KasugaLibNext 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KasugaLibNext 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testkit 游戏内测试
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/guides/testkit/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KasugaLibNext 文档" class="md-nav__button md-logo" aria-label="KasugaLibNext 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KasugaLibNext 文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLibNext 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    入门
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    入门
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    依赖与运行环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/minimal-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最小示例工程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指南
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动上手：从空目录到方块动起来
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/guide-content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径 1：用数据驱动文件来添加内容（组织方式与最佳实践）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/guide-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    扩展指南：写 Java 才能做到的事（How-to）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../offline-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离屏输出与多机位渲染
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构建与验证入口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wardrobe-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    真实素材换装与 MC 装备示例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/anchors.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anchor 与 Minecraft 装备挂接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/camera-animation.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    摄像机控制与动画轨道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cameras.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player / Free / Fixed Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配置项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据驱动注册专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/schema.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动 JSON 格式规范（schema）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-registration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册期 API（JsonTreeBuilder、索引与内容分派）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-extension.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动扩展 API（TypeHandler、BuildContext 与属性解析器）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-diagnostics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动诊断 API（Diagnostics、命令与错误分类）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-reload.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动重载 API（含可断言的纯函数面与调用示例）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/effect-rendering.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kasuga 自定义渲染规范
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/effects-and-postfx.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    托管效果与后处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/extensions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    扩展点目录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/formula/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula 模块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/frame-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MC 最终画面离屏输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/fsm.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    状态机与动画剪辑 JSON 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lifecycle.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命周期与初始化顺序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/minecraft-model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minecraft 穿搭资源与实例切换 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mmd-ragdoll.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX 与 glTF 布娃娃配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model 组装与穿搭缓存 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-posing.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通用模型姿态与动画 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/modelling/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelling 模块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-camera-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多机位输出契约
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multiplexer.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型变体选择（Multiplexer）参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pbr.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLib PMX → PBR 转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics、IK 与 ModelTickLoop API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/render-alpha-passes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型材质 Alpha 渲染参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/render-scheduling.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型渲染调度（Render Scheduling）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/rendering-backends.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染后端接入参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shader-dsl.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java Shader DSL 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sidedness.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    侧边模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/skeleton-dynamics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeleton Dynamics API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/uml-render-framework.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML 渲染 framework 与后端接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/volumetric-clouds.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    天空体积云与积雨云实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../explanation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原理与设计
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    原理与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/camera-animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    摄像机与共享动画时间轴原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/data-driven-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/effect-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义渲染管线原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/frame-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最终画面输出原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/fsm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分层动画状态机原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/mmd-ragdoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MMD 与 glTF 布娃娃适配原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/model-subsystems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model 子系统的格式边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/multiplexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型变体选择原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/offline-rendering-and-multi-cam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离屏、多机位与共享输出原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/pbr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX 风格化 PBR 烘焙原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生物理与姿态管线原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/render-alpha-passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型材质 Alpha 渲染
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/render-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型可见性与渲染调度原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/rendering-backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染模块与图形 API 的边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/skeleton-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通用骨骼物理、IK 与闭环约束原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线程模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/uml-render-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML 渲染框架与资源所有权原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/volumetric-clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多层体积云渲染原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../meta/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与版本信息
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目与版本信息
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新日志与版本策略
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    贡献者文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中英术语对照
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    许可证与再分发
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    已知限制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迁移指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/wardrobe-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    换装示例验证记录与性能基线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#最短路径" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最短路径
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#准备存档" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        准备存档
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#两种形态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种形态
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两种形态">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#单实例加载存档-输入移动-给物品-对方块使用-断言-截图" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单实例：加载存档 → 输入移动 / 给物品 → 对方块使用 → 断言 → 截图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#客户端设置资源重载与可选光影" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        客户端设置、资源重载与可选光影
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#多人声明拓扑-服务端放方块-客户端观察-潜行同步" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多人：声明拓扑 → 服务端放方块 → 客户端观察 → 潜行同步
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#断言与证据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        断言与证据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#跑与看结果" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        跑与看结果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#常见失败" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见失败
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="testkit-游戏内测试">Testkit 游戏内测试<a class="headerlink" href="#testkit-游戏内测试" title="Permanent link">&para;</a></h1>
+<p>Testkit 在真实 Minecraft 里跑测试并写出严格报告：单实例形态用一个 headless 或 windowed 客户端加集成服务端（schema v1）；多人形态用一个 dedicated 服务端加 N 个真实客户端（schema v2）。截图只是证据，不做像素比对。</p>
+<h2 id="最短路径">最短路径<a class="headerlink" href="#最短路径" title="Permanent link">&para;</a></h2>
+<p>模块应用 <code>builder.lattice.testkit</code> 插件后会得到 <code>inGameTest</code> 源集和 <code>runInGameTests</code> 任务。测试源码放在 <code>src/inGameTest/java</code>，存档夹具放在 <code>src/inGameTest/fixtures/&lt;fixtureId&gt;/</code>。仓库内的接线参考 <code>modules/library/build.gradle</code>：</p>
+<p>门面和测试基类的成员签名见 <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.LatticeTestCase">LatticeTestCase</a>、<a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestContext">TestContext</a>、<a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestWorld">TestWorld</a> 与 <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestPlayer">TestPlayer</a> 的 Javadoc。</p>
+<div class="highlight"><pre><span></span><code><span class="n">plugins</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="s1">'builder.lattice.testkit'</span><span class="w"> </span><span class="cm">/* 以及 NeoForge / java 等插件 */</span><span class="w"> </span><span class="o">}</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">inGameTestAnnotationProcessor</span><span class="w"> </span><span class="n">project</span><span class="o">(</span><span class="nl">path:</span><span class="w"> </span><span class="s1">':modules:testkit'</span><span class="o">,</span><span class="w"> </span><span class="nl">configuration:</span><span class="w"> </span><span class="s1">'testkitProcessor'</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div>
+<p>独立 composite 消费者需在 <code>settings.gradle</code> 把 <code>cn.kycraft.lattice:testkit</code> 替换到 <code>:modules:testkit</code>，并自行提供 <code>inGameTestCompileOnly 'cn.kycraft.lattice:testkit:1.0.0'</code>、处理器依赖，以及让 testkit 运行时进入测试 mod/classpath；非 composite 发布目前没有独立的 processor Maven 发布，别假定它自动存在。注解处理器在编译期生成 <code>META-INF/lattice/test-manifest-v1.json</code>，清单缺失或与注解不一致会在启动前失败。</p>
+<p>一条测试类继承 <code>LatticeTestCase</code>，带 <code>@LatticeTest</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@LatticeTest</span><span class="p">(</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"shovel-on-grass"</span><span class="p">,</span><span class="w"> </span><span class="n">fixtureId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vanilla-flat-v1"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">backends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">ExecutionEnvironment</span><span class="p">.</span><span class="na">HEADLESS_CLIENT</span><span class="p">},</span>
+<span class="w">        </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SAVE_LOADING</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">PLAYER_STATE</span><span class="p">,</span>
+<span class="w">                </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SERVER_INTERACTION</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SERVER_READ</span><span class="p">})</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ShovelTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">LatticeTestCase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">TestContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SaveRef</span><span class="w"> </span><span class="n">save</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">fixtureRef</span><span class="p">().</span><span class="na">orElseThrow</span><span class="p">();</span>
+<span class="w">        </span><span class="n">step</span><span class="p">(</span><span class="s">"load"</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">world</span><span class="p">().</span><span class="na">loadFromSave</span><span class="p">(</span><span class="n">save</span><span class="p">));</span>
+<span class="w">        </span><span class="n">step</span><span class="p">(</span><span class="s">"use-and-check"</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">().</span><span class="na">getItem</span><span class="p">(</span><span class="n">ItemId</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"minecraft:iron_shovel"</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">player</span><span class="p">().</span><span class="na">selectSlot</span><span class="p">(</span><span class="n">slot</span><span class="p">);</span>
+<span class="w">            </span><span class="n">player</span><span class="p">().</span><span class="na">useItemOn</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockPos</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">            </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"minecraft:dirt_path"</span><span class="p">,</span><span class="w"> </span><span class="n">world</span><span class="p">().</span><span class="na">getBlockData</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockPos</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)).</span><span class="na">blockId</span><span class="p">());</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>示例只保留声明、加载夹具、执行一步操作和断言的结构。新 id 必须写进夹具 <code>fixture.json</code> 的 <code>allowedTestIds</code>，测试的每个 tag 都必须在 <code>allowedTags</code> 里。仓库里已经跑通的对应测试是 <code>vanilla-shovel-on-grass</code>（<code>VanillaShovelOnGrassTest</code>）。</p>
+<div class="highlight"><pre><span></span><code>./gradlew<span class="w"> </span>:modules:library:compileInGameTestJava
+./gradlew<span class="w"> </span>:modules:library:runInGameTests<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-PtestId<span class="o">=</span>my-shovel-on-grass<span class="w"> </span>-Pbackend<span class="o">=</span>headless_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--no-configuration-cache<span class="w"> </span>--no-daemon<span class="w"> </span>--console<span class="o">=</span>plain
+</code></pre></div>
+<p><code>-PtestId</code>、<code>-PtestClass</code>、<code>-PtestTag</code> 必须恰好给一个。省略 <code>-Pbackend</code> 时选声明里的第一个后端；<code>-Pbackend=headless_client|windowed_client|all</code> 可显式指定或展开全部声明后端；<code>gametest</code> 在 MVP 中不可用。多人测试用 <code>-Ptopology=dedicated</code>，不要与 <code>-Pbackend</code> 混用。</p>
+<p>作者不用给测试方法加 <code>@RequiresCapability</code>：它标注在 <code>world()</code>、<code>player()</code> 等门面方法上，运行时能力守卫同时核对「测试注解声明的 <code>requires</code>」和「后端实际提供的 <code>capabilities</code>」。作者要做的就是在 <code>@LatticeTest(requires = ...)</code> 里写全用到的能力；漏声明会抛 <code>CAPABILITY_NOT_AVAILABLE</code>。每个动作和断言都必须放在 <code>step(id, timeoutTicks, action)</code> 里，不支持嵌套 step，<code>timeoutTicks</code> 必须为正，<code>id</code> 不能为空。</p>
+<h2 id="准备存档">准备存档<a class="headerlink" href="#准备存档" title="Permanent link">&para;</a></h2>
+<p>夹具目录结构：</p>
+<div class="highlight"><pre><span></span><code>modules/&lt;module&gt;/src/inGameTest/fixtures/&lt;fixtureId&gt;/
+  fixture.json
+  world.zip          # 或者 relativePath 指向的文件
+</code></pre></div>
+<p><code>fixture.json</code> 是 schema v1 严格闭集，必填这些键：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemaVersion</code></td>
+<td>固定为 <code>1</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>必须等于夹具目录名和测试的 <code>fixtureId</code></td>
+</tr>
+<tr>
+<td><code>relativePath</code></td>
+<td>夹具目录内的存档压缩包，不能含 <code>..</code> 或反斜杠，路径中不能有符号链接</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>压缩包字节的 64 位小写 SHA-256</td>
+</tr>
+<tr>
+<td><code>minecraftVersion</code></td>
+<td>必须等于构建的 <code>minecraft_version</code> 属性</td>
+</tr>
+<tr>
+<td><code>dataVersion</code></td>
+<td>存档 <code>level.dat</code> 的 <code>DataVersion</code>，加载就绪后再核对</td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td>至少一个维度 id；就绪后与实际加载的全部维度集合严格比较</td>
+</tr>
+<tr>
+<td><code>allowedTestIds</code></td>
+<td>必须包含测试 id</td>
+</tr>
+<tr>
+<td><code>allowedTags</code></td>
+<td>必须包含测试声明的全部 tag</td>
+</tr>
+<tr>
+<td><code>experimentalSettings</code></td>
+<td>布尔值（必填，只校验类型）</td>
+</tr>
+<tr>
+<td><code>source</code>、<code>license</code></td>
+<td>非空来源和许可说明</td>
+</tr>
+</tbody>
+</table>
+<p>压缩包根目录必须有 <code>level.dat</code>，禁止 Zip 符号链接、绝对路径、<code>..</code> 路径、反斜杠、重复条目和 ZIP64 布局。<strong>主档永远只读</strong>：每次执行都会复制到独立目录，不修改源 ZIP。单实例副本位于 <code>build/lattice-test/runs/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/game/saves/lattice_&lt;fixtureSlug&gt;_&lt;runId8&gt;</code>，并通过 Quick Play 打开；<code>world().loadFromSave(save)</code> 只校验当前副本和传入的 <code>SaveRef</code>，不能切换存档（否则 <code>FixtureSwitchNotSupported</code>）。多人形态把副本放在 <code>build/testkit-mp/&lt;runId&gt;/&lt;topologyRunId&gt;/server-0/game/worlds/fixture</code>，客户端不持有夹具（报告里 <code>fixture.not_used</code>）。</p>
+<p>实际坑：仓库的 <code>vanilla-flat-v1</code> 平坦世界地表是 <strong>y = -61</strong>（草方块在 -61，玩家脚部在 -60），不是常见的 y = 64。照搬设计示例坐标会把玩家放到悬空位置并被服务器踢出；做新夹具时先确认自己的地表高度，并在测试里用受控坐标。夹具也被所有测试共享，不要依赖上一次运行在副本里留下的方块或玩家状态；需要不同初始状态就新建夹具或让测试自己准备。</p>
+<h2 id="两种形态">两种形态<a class="headerlink" href="#两种形态" title="Permanent link">&para;</a></h2>
+<h3 id="单实例加载存档-输入移动-给物品-对方块使用-断言-截图">单实例：加载存档 → 输入移动 / 给物品 → 对方块使用 → 断言 → 截图<a class="headerlink" href="#单实例加载存档-输入移动-给物品-对方块使用-断言-截图" title="Permanent link">&para;</a></h3>
+<p>上面的片段展示了单实例测试的基本流程。<code>TestWorld</code> / <code>TestPlayer</code> 的方法和能力标注见 Javadoc；本页保留能力选择规则与会影响证据解释的行为边界：</p>
+<ul>
+<li><code>world().loadFromSave(save)</code>：<code>SAVE_LOADING</code>，在独立副本上校验并加载已预载的世界。</li>
+<li><code>player().moveToward(direction)</code> / <code>player().stopMoving()</code> / <code>world().tick()</code>：<code>CLIENT_INPUT</code>、<code>PLAYER_STATE</code>、<code>WORLD_TICK</code>、<code>PLAYER_MOVEMENT</code> 中的相应组合；<code>moveToward</code> 只在当前朝向按下移动键，本身不寻路，必须自己 tick 并 <code>finally</code> 停止输入。<code>player().teleportTo(pos)</code> 是位置校正，不是输入路径。</li>
+<li><code>player().getItem(ItemId.of("minecraft:iron_shovel"), 1)</code> 找第一个空快捷栏槽写入并返回槽号（满栏报 <code>HOTBAR_FULL</code>），<code>selectSlot(slot)</code> 选为主手；两者需要 <code>PLAYER_STATE</code>。</li>
+<li><code>player().useItemOn(pos)</code>：<code>SERVER_INTERACTION</code>，在集成服务端直接调用 <code>ServerPlayerGameMode.useItemOn</code>，不经过客户端预测；它还会自动写一条 <code>SERVER_DIRECT_USE_ITEM_ON</code> note，<code>omittedCoverage</code> 为 <code>CLIENT_BLOCK_PREDICTION</code>、<code>CLIENT_OS_INPUT</code>、<code>REAL_USE_ITEM_ON_PACKET_SEQUENCE</code>。<code>useItem</code>、<code>attack</code>、<code>interactEntity</code> 同样自动记下对应缺口；<code>breakBlock</code> 没有自动 note。</li>
+<li><code>world().getBlockData(pos)</code>：<code>SERVER_READ</code>，经内置 <code>testkit.block</code> 查询在服务端 tick 边界读取 <code>BlockDataSnapshot</code>（<code>blockId</code>、排序后的 <code>properties</code>、可空 <code>blockEntityData</code>）。自定义领域读取用 <code>world().onServerRead(ServerReadQuery.domain(adapterId, query), timeoutTicks)</code>，需要消费者注册 <code>TestReadAdapter</code>。</li>
+<li><code>capture(name)</code>：<code>CLIENT_RENDERING</code>，必须在 step 内调用。它只把 PNG 写到报告目录的 <code>screenshots/</code> 并记录元数据（步骤名、UTC 时间、客户端 tick、分辨率、玩家位置与旋转）；不做图像比对，失败只产生 <code>SCREENSHOT_FAILED</code> note 且不改变逻辑 PASS/FAIL。一次执行只保留第一张截图；如果失败时还没有截图，执行器会尝试自动截首张失败步骤。</li>
+</ul>
+<h3 id="客户端设置资源重载与可选光影">客户端设置、资源重载与可选光影<a class="headerlink" href="#客户端设置资源重载与可选光影" title="Permanent link">&para;</a></h3>
+<p>单实例测试还可以通过 <code>client()</code> 访问 <code>TestClient</code>，再进入 <code>settings()</code>、<code>resources()</code>、<code>shaders()</code> 三个门面；它们只操作托管结果，不把 <code>Options</code> / <code>Minecraft</code> 暴露给测试作者。对应能力分别是 <code>CLIENT_SETTINGS</code>、<code>RESOURCE_RELOAD</code>、<code>SHADERS</code>，都必须在 <code>@LatticeTest(requires = ...)</code> 中声明；<code>GAMETEST</code> 不提供这些能力。</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@LatticeTest</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mipmap-reload"</span><span class="p">,</span><span class="w"> </span><span class="n">fixtureId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vanilla-flat-v1"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">backends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">ExecutionEnvironment</span><span class="p">.</span><span class="na">HEADLESS_CLIENT</span><span class="p">},</span>
+<span class="w">        </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SAVE_LOADING</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">CLIENT_SETTINGS</span><span class="p">,</span>
+<span class="w">                </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">RESOURCE_RELOAD</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">WORLD_TICK</span><span class="p">})</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MipmapReloadTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">LatticeTestCase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">TestContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">step</span><span class="p">(</span><span class="s">"change-mipmap-and-reload"</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">().</span><span class="na">settings</span><span class="p">().</span><span class="na">mipmapLevels</span><span class="p">();</span>
+<span class="w">            </span><span class="n">client</span><span class="p">().</span><span class="na">settings</span><span class="p">().</span><span class="na">setMipmapLevelsAndReload</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// 也拆成 setMipmapLevels + resources().reloadAndWait()</span>
+<span class="w">            </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"mipmap changed"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">client</span><span class="p">().</span><span class="na">settings</span><span class="p">().</span><span class="na">mipmapLevels</span><span class="p">());</span>
+<span class="w">            </span><span class="n">client</span><span class="p">().</span><span class="na">settings</span><span class="p">().</span><span class="na">restore</span><span class="p">();</span><span class="w">                   </span><span class="c1">// 恢复原值；按需再 reloadAndWait</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>client().settings().mipmapLevels()</code> / <code>setMipmapLevels(int 0..4)</code>：读写并保存 <code>Options.mipmapLevels</code>。<strong>直接改选项不会自动触发资源重载</strong>，需要显式调用 <code>setMipmapLevelsAndReload(level)</code> 或 <code>client().resources().reloadAndWait()</code>。<code>restore()</code> 把首次读取/修改时记录的原值写回；测试 run 的 <code>gameDirectory</code> 本来就是隔离的，所以恢复主要用于同一 run 内后续步骤。</li>
+<li><code>client().resources().reloadAndWait()</code> / <code>reloadAndWait(timeoutTicks)</code>：在客户端线程调用 <code>Minecraft.reloadResourcePacks()</code>，等待返回的 future 完成并等 <code>LoadingOverlay</code> 淡出（约 2 秒）后返回。预算同时受 step 的 tick 预算（服务端 tick）与墙钟 <code>max(5s, timeoutTicks × 250ms)</code> 约束；重载和淡出通常需要几秒，请给 <code>step</code> 留足够的 <code>timeoutTicks</code>（例如 600）。超时抛 <code>RESOURCE_RELOAD_TIMEOUT</code>，重载失败抛 <code>RESOURCE_RELOAD_FAILED</code>，线程被中断抛 <code>RESOURCE_RELOAD_INTERRUPTED</code>。</li>
+<li><code>client().shaders().state()</code>：返回 <code>ShaderState(available, enabled, packName)</code>。Iris 不在运行时是 <code>available=false</code> 的明确结果，不抛异常；<code>setEnabled(true/false)</code> 则抛 <code>SHADERS_UNAVAILABLE</code> 并提示使用 <code>-PlatticeRendererMods=true</code>。<code>restore()</code> 恢复首次切换前的 <code>enabled</code>。Iris 的 <code>setShadersEnabledAndApply</code> 会异步重建渲染管线，切换后按需等待状态稳定。<strong>本地 testkit 运行默认排除 Iris/Sodium</strong>，只有显式 <code>-PlatticeRendererMods=true</code> 才会把它们加入 <code>library</code> 的 <code>localRuntime</code>；不相关测试保持关闭以减少启动失败面。</li>
+</ul>
+<h3 id="多人声明拓扑-服务端放方块-客户端观察-潜行同步">多人：声明拓扑 → 服务端放方块 → 客户端观察 → 潜行同步<a class="headerlink" href="#多人声明拓扑-服务端放方块-客户端观察-潜行同步" title="Permanent link">&para;</a></h3>
+<p>多人测试继承 <code>LatticeMultiplayerTestCase</code>，用 <code>@LatticeMultiplayerTest</code> 声明固定 roster（1 个 dedicated server + 恰好 <code>clients</code> 个客户端）、每个参与者的显式能力和屏障名。<code>participants</code> 中的 <code>ParticipantId</code> 为 <code>server:0</code>、<code>client:0</code>、<code>client:1</code>……。</p>
+<p>拓扑、参与者上下文和本地世界读取方法见 <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.LatticeMultiplayerTestCase">LatticeMultiplayerTestCase</a>、<a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.ParticipantContext">ParticipantContext</a> 与 <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.ParticipantId">ParticipantId</a> 的 Javadoc。</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@LatticeMultiplayerTest</span><span class="p">(</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"block-sync"</span><span class="p">,</span><span class="w"> </span><span class="n">fixtureId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vanilla-flat-v1"</span><span class="p">,</span><span class="w"> </span><span class="n">clients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">participants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nd">@Participant</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SERVER</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">WORLD_TICK</span><span class="p">,</span><span class="w"> </span><span class="n">SERVER_READ</span><span class="p">}),</span>
+<span class="w">                </span><span class="nd">@Participant</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLIENT</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">WORLD_TICK</span><span class="p">,</span><span class="w"> </span><span class="n">CLIENT_WORLD_READ</span><span class="p">})</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">barriers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"ready"</span><span class="p">,</span><span class="w"> </span><span class="s">"observed"</span><span class="p">})</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BlockSyncTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">LatticeMultiplayerTestCase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ParticipantContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Server changes the world; the client observes its own ClientLevel.</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">session</span><span class="p">().</span><span class="na">barrier</span><span class="p">(</span><span class="s">"ready"</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">60</span><span class="p">));</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">session</span><span class="p">().</span><span class="na">barrier</span><span class="p">(</span><span class="s">"observed"</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">60</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>所有参与者执行同一个 <code>execute</code> 方法，用 <code>ctx.participant()</code> 分支；每个声明的 barrier 都必须被全员按声明顺序调用，否则 PASS 校验会失败（<code>session.barriers</code> 必须逐项完成）。能力由角色策略决定：服务端只能声明 <code>WORLD_TICK</code>、<code>SAVE_LOADING</code>、<code>SERVER_READ</code>、<code>SERVER_FIXTURE_CONTROL</code>、<code>NETWORK_BARRIER</code>；客户端只能声明 <code>WORLD_TICK</code>、<code>PLAYER_STATE</code>、<code>CLIENT_RENDERING</code>、<code>CLIENT_INPUT</code>、<code>CLIENT_WORLD_READ</code>、<code>NETWORK_BARRIER</code>。声明角色不可用的能力会在启动前被拒（例如服务端声明 <code>CLIENT_WORLD_READ</code>）。客户端只能控制自己的 <code>ctx.player()</code>；<code>ctx.player(otherId)</code> 只有服务端可用，未知参与者报 <code>UNKNOWN_PARTICIPANT</code>，客户端控制远端玩家报 <code>ROLE_API_NOT_AVAILABLE</code>。</p>
+<p>这个例子由服务端直接代玩家 A 放方块，验证的是服务端权威变化复制到各客户端；真实用例 <code>MultiplayerBlockSyncTest</code> 改为让 A 客户端调用 <code>ctx.player().useItemOn(Q)</code>，多覆盖了原版客户端预测与发包路径。两种写法都不等于完整覆盖客户端预测/回滚链路，报告与提交说明里要写清这个边界。</p>
+<p>为什么客户端断言必须读自己的 <code>ClientLevel</code>：<code>ctx.clientWorld()</code> 只在观察者自己的客户端世界里采样，快照带 <code>sourceParticipant</code>、<code>worldKind=client</code>、<code>dimension</code>、<code>sampleTick</code>，不返回服务端状态。远端玩家的实体姿态、方块更新都是异步复制过来的；只有观察者本地世界读到的变化才能证明该玩家真的看到了同步，也才抓得到丢包或回滚。用 <code>requireLocal(...)</code> 再核对快照确实来自当前参与者，可以防止把服务端状态或别处快照当成客户端观测。</p>
+<p>为什么等待要连续 tick 稳定：<code>awaitBlock</code> / <code>player(...).await</code> 的签名是 <code>（条件，tickBudget，stableTicks）</code>，要求同一条件在<strong>连续且不重复</strong>的客户端 tick 上成立，且 <code>stableValue</code> 相等达到 <code>stableTicks</code> 次（默认重载为 3）。单次命中不算通过，中途 miss 会清零重新计数，<code>tickBudget</code> 用完会抛 <code>ClientObservationTimeout</code>，其 <code>actual</code> 带 <code>lastObserved</code>、<code>lastTick</code>、<code>waitedTicks</code>、<code>budgetTicks</code>、<code>stableTicks</code>、<code>consecutiveTicks</code>、<code>reason</code>。这样排除了瞬时命中后又被原版包回滚、或只在一个 tick 碰巧采样到的情况。预算 <code>stableTicks &gt;= 2</code> 且 <code>tickBudget &gt;= stableTicks</code>，不满足会直接报参数错误。</p>
+<div class="highlight"><pre><span></span><code>./gradlew<span class="w"> </span>:modules:library:runInGameTests<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Ptopology<span class="o">=</span>dedicated<span class="w"> </span>-PtestId<span class="o">=</span>my-mp-block-and-sneak<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Pclients<span class="o">=</span><span class="m">2</span><span class="w"> </span>-PclientMode<span class="o">=</span>headless_client<span class="w"> </span>-PlatticeRendererMods<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--no-configuration-cache<span class="w"> </span>--no-daemon<span class="w"> </span>--console<span class="o">=</span>plain
+</code></pre></div>
+<p><code>-Ptopology=dedicated</code> 与 <code>-Pbackend</code> 互斥；选择器同样只能给一个；如果传了 <code>-Pclients</code>，必须等于测试声明的 <code>clients</code>（否则 <code>CLIENT_COUNT_MISMATCH</code>）；<code>-PclientMode</code> 默认 <code>headless_client</code>，可选 <code>windowed_client</code>。仓库现成的多人正例 id 是 <code>mp-block-sync</code> 和 <code>mp-sneak-sync</code>。</p>
+<h2 id="断言与证据">断言与证据<a class="headerlink" href="#断言与证据" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>step 预算</strong>：<code>step(id, timeoutTicks, action)</code> 同时受游戏 tick 预算和 wall-clock 超时约束（上限取 <code>timeoutTicks * 250 ms</code> 与至少 5 秒）。超时会中断执行线程，若动作仍不返回会以 <code>Runtime.halt(124)</code> 强停；单步超时记为 <code>TIMEOUT</code>。不要在 step 里 <code>sleep</code> 或无限等待，用有界 <code>world().tick()</code> 循环或多人 <code>await</code>。<code>world().onServerRead</code> 的超时会被限制在当前 step 剩余预算内。</li>
+<li><strong>执行预算</strong>：<code>prepare + execute + cleanup</code> 整个生命周期有 600 秒 wall watchdog，cleanup 固定最多 5 秒；世界就绪最多 360 秒；每个 Gradle wrapper 子调用最多 1200 秒。失败报告里 <code>terminalState</code> 为 <code>watchdog_terminated</code> 时先看是哪个阶段超时。</li>
+<li><strong>断言</strong>：用 <code>assertTrue(label, condition)</code> 和 <code>assertEquals(label, expected, actual)</code>。失败会被记录到 step 的 <code>expected</code> / <code>actual</code> 与 <code>failure</code>，必须至少有一个 step 且全部 PASS 才算通过；空测试会报 <code>EMPTY_TEST</code>。</li>
+<li><strong>证据</strong>：<code>capture</code> 只提供截图证据，不参与判定；报告只保留第一张截图和元数据。多人 participant 门面目前没有截图接口，客户端渲染能力主要用于单实例截图。</li>
+<li><strong>notes</strong>：单实例直接调用 <code>useItemOn</code> 等会由 testkit 自动写 <code>SERVER_DIRECT_*</code> note，明确列出未覆盖的客户端预测、OS 输入和真实包序列；自定义补充用 <code>context.reportHandle().note("coverageGap", "server-direct useItemOn does not cover client prediction or rollback")</code>。它生成 <code>TEST_NOTE</code>，<code>message</code> 为 <code>key=value</code>，<code>omittedCoverage</code> 是空数组，所以覆盖缺口要写进值文本里。note 不影响 PASS/FAIL，也不能代替断言。</li>
+</ul>
+<h2 id="跑与看结果">跑与看结果<a class="headerlink" href="#跑与看结果" title="Permanent link">&para;</a></h2>
+<p>单实例：</p>
+<div class="highlight"><pre><span></span><code>build/reports/lattice-test/&lt;runId&gt;/summary.json                          # schema v1 aggregate
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/report.json   # schema v1 execution
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/screenshots/   # capture 的 PNG
+</code></pre></div>
+<p>多人：</p>
+<div class="highlight"><pre><span></span><code>build/reports/lattice-test/&lt;runId&gt;/summary.json                                      # schema v2 aggregate
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;topologyRunId&gt;/topology-report.json # schema v2 topology
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;topologyRunId&gt;/participants/&lt;role&gt;-&lt;index&gt;/report.json
+build/testkit-mp/&lt;runId&gt;/&lt;topologyRunId&gt;/                                          # 原始 stdout、launch、进程观察
+</code></pre></div>
+<p>Gradle 任务只有在所有计划项都合法 PASS 时才退出 0；单实例失败抛 <code>GradleException</code> 并给出 <code>summary.json</code> 路径，多人失败抛 <code>GradleException</code> 并给出 <code>build/testkit-mp/&lt;runId&gt;/run.json</code> 路径（同时控制台打印 <code>TESTKIT_MP_RUN</code>，<code>summary.json</code> 在 <code>build/reports/lattice-test/&lt;runId&gt;/</code>）。<code>summary.json</code> 是运行级汇总，不要只看顶层的 <code>status</code>：</p>
+<ul>
+<li>单实例 <code>summary.json</code> 的 <code>executionReports[]</code> 指向每个 <code>report.json</code>，含 <code>status</code>、<code>exitCode</code>、<code>processExitCode</code>、<code>terminalState</code>；<code>totalCount</code>/<code>passedCount</code>/<code>failedCount</code>/<code>notRunCount</code> 由引用报告重算，<code>notRunCount</code> 是 <code>not_started</code> 失败项的子集。</li>
+<li>多人 <code>summary.json</code> 的 <code>topologyReports[]</code> 指向 <code>topology-report.json</code>；topology 里有 <code>expectedCount</code>、<code>passedCount</code>、<code>failedCount</code>、<code>missingCount</code>、<code>notStartedCount</code>、<code>participantReports[]</code> 和 <code>failure</code>。失败时先看 <code>failure.originParticipant</code> 找出根因参与者；其他参与者常是被连带取消的 <code>peer_aborted</code>。</li>
+<li>每份 execution/participant 报告里有 <code>status</code>、<code>terminalState</code>、<code>exitCode</code>、<code>processExitCode</code>、<code>processTermination</code>、<code>cleanupStatus</code>、<code>summary</code>（<code>stepCount</code>、<code>passedSteps</code>、<code>failedSteps</code>、<code>timedOutSteps</code>、<code>cancelledSteps</code>、<code>firstFailedStepId</code>）、<code>result.steps[]</code>、<code>result.failure</code>、<code>screenshots</code>、<code>notes</code>。步骤里有 <code>status</code>、<code>movementMode</code>（<code>input</code>/<code>teleport</code>/<code>none</code>）、<code>startTick</code>/<code>endTick</code>、<code>expected</code>/<code>actual</code>、<code>failure</code>；<code>requestedPos</code>/<code>serverReceivedPos</code>/<code>actualPos</code> 记录移动证据。</li>
+<li>报告是严格闭集 JSON，schema v1 与 v2 不能混读，也别手改；schema 不合法的原件会被保留为 <code>report.invalid.json</code>，PASS 候选之后进程崩溃会把原件保留为 <code>report.pre-crash.json</code>。</li>
+</ul>
+<p>失败排查顺序：</p>
+<ol>
+<li>看 <code>terminalState</code>：<code>completed</code> 表示测试体跑过（问题在 step/断言）；<code>preflight_rejected</code> 在启动前失败；<code>launch_failed</code> 是宿主/世界就绪或启动失败；<code>watchdog_terminated</code> 是超时强停；<code>process_crashed</code> 表示报告写完后进程非零退出；<code>report_validation_failed</code> 表示报告本身不合法。多人还有 <code>peer_aborted</code>、<code>session_failed</code>。</li>
+<li>看 <code>result.failure</code>（或 participant 的 <code>result.failure</code>）里的 <code>phase</code>、<code>code</code>、<code>message</code>，再看 <code>expected</code>/<code>actual</code>。步骤断言失败通常是 <code>phase=step</code>、<code>code=TEST_FAILURE</code> 或带具体前缀的测试失败码；失败步骤的 <code>result.steps[].failure</code> 也有同样的字段。</li>
+<li>看 <code>summary.firstFailedStepId</code> 和对应 step 的 <code>actual</code>；多人再看 <code>topology-report.json</code> 的 <code>failure.originParticipant</code>、<code>missingCount</code>、<code>notStartedCount</code>，以及各 participant 的 <code>terminalState</code>/<code>processTermination</code>。</li>
+<li>需要独立复核时检查 <code>notes</code> 和原始日志：单实例 summary 的 <code>consoleLogPath</code>/<code>clientLogPath</code> 为 <code>null</code>；多人 participant 目录会复制 <code>console.log</code> 与客户端的 <code>client.log</code>，原始输出在 <code>build/testkit-mp/</code>。</li>
+</ol>
+<h2 id="常见失败">常见失败<a class="headerlink" href="#常见失败" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>存档缺失或 hash 不符</strong>：在启动游戏前就失败，<code>terminalState=preflight_rejected</code>，<code>result.failure.phase=fixture_preflight</code>，<code>code=fixture_preflight_failed</code>，<code>fixture.status=failed</code>，<code>processTermination=not_started</code>，没有 step。<code>failure.message</code> 会给出统一模板，例如 <code>fixture=&lt;id&gt; stage=preflight expected=sha256:&lt;hash&gt; actual=sha256:&lt;actual&gt; cause=SHA-256 mismatch</code>；目录或 <code>fixture.json</code> 缺失、<code>allowedTestIds</code>/<code>allowedTags</code> 不含当前测试、<code>minecraftVersion</code> 不符、ZIP 缺根 <code>level.dat</code> 或含非法条目也走这里。改了 <code>world.zip</code> 必须同步更新 <code>sha256</code>；不要靠改主档绕过。</li>
+<li><strong><code>BackupConfirmScreen</code> 没自动确认导致超时</strong>：世界启动时如果出现备份确认页，宿主会自动找唯一的 <code>selectWorld.backupJoinConfirmButton</code> 按钮并按下，等待最多 5 秒离开该页；按钮不是恰好一个报 <code>BACKUP_CONFIRM_BUTTON_INVALID</code>，按下后 5 秒还在该页报 <code>BACKUP_CONFIRM_NOT_DISMISSED</code>，360 秒内没就绪报 <code>WORLD_READY_TIMEOUT</code>，这些都属于 <code>phase=world_ready</code> 的启动失败（<code>terminalState=launch_failed</code>）。长时卡在这里常见原因是窗口/屏幕被锁、游戏还没完成资源加载、或资源包改了该翻译键；先看游戏日志和是否真的停在欢迎/备份界面，再查夹具 <code>experimentalSettings</code> 与版本是否触发确认页。夹具世界就绪时还会核对实际世界目录、<code>level.dat</code>、<code>DataVersion</code> 和维度集合，不符分别报 <code>FIXTURE_WORLD_PATH_MISMATCH</code>、<code>FIXTURE_LEVEL_DAT_MISSING</code>、<code>FIXTURE_DATA_VERSION_MISMATCH</code>、<code>FIXTURE_DIMENSIONS_MISMATCH</code>。</li>
+<li><strong>提交子构建里 Iris/Sodium 被关闭</strong>：<code>modules/library/build.gradle</code> 在存在 <code>lattice.test.id</code> 或测试选择器时默认把 <code>latticeRendererMods</code> 设为 <code>false</code>，所以 <code>runInGameTests</code> 启动的子构建默认不加载 Iris/Sodium；显式 <code>-PlatticeRendererMods=true</code> 优先并被 <code>runInGameTests</code> 转发。报告 <code>notes</code> 会写 <code>RENDERER_MODS_DISABLED</code> 或 <code>RENDERER_MODS_ENABLED</code>，并带 <code>omittedCoverage: ["Sodium/Iris 渲染链路未覆盖"]</code>；即使显示 enabled，这条 MVP 链路也没有验证生产 Sodium/Iris 渲染组合。通用 testkit 插件不认识这个属性，它是 consumer（library）自己的开关。做渲染相关验收时不要默认以为它们已加载，需要的话显式打开并准备兼容的 Iris/Sodium JAR；不相关测试保持关闭以减少启动失败面。<code>client().shaders().state()</code> 在关闭时返回 <code>available=false</code>，这是预期结果而不是启动失败。</li>
+<li><strong><code>walkTo</code> 不存在</strong>：<code>TestPlayer</code> 没有 <code>walkTo</code> 或寻路方法。定位用 <code>teleportTo(Vec3)</code>；测试输入移动用 <code>moveToward(Vec3)</code> + <code>world().tick()</code> 循环 + <code>finally { player().stopMoving(); }</code>，需要朝向时用 <code>lookAt(BlockPos)</code>。<code>moveToward</code> 只按当前朝向驱动移动键，不会绕障碍；玩家位置变化在报告中对应 <code>movementMode=teleport</code> 或 <code>input</code>。编译报 <code>walkTo</code> 不存在是预期行为，不是缺依赖。</li>
+<li><strong>客户端与服务端状态不同步</strong>：按这个顺序排查，不要用服务端快照把客户端断言改绿：</li>
+<li>在 <code>topology-report.json</code> 找 <code>failure.originParticipant</code> 和 <code>participantReports[]</code>；先看根因 participant 的 step，别先看被 <code>peer_aborted</code> 的其他成员。</li>
+<li>看失败 step 的 <code>actual</code>。如果是 <code>ClientObservationTimeout</code>，里面有 <code>sourceParticipant</code>（必须等于观察者自己）、<code>worldKind=client</code>、<code>lastObserved</code>、<code>lastTick</code>、<code>waitedTicks</code>/<code>budgetTicks</code>、<code>stableTicks</code>/<code>consecutiveTicks</code>、<code>reason</code>；<code>lastObserved</code> 仍是旧值说明更新没到或被丢，<code>reason=tick_budget_exhausted</code> 说明预算耗尽，<code>wall_clock_limit</code> 是墙钟兜底。</li>
+<li>核对观察动作确实来自该客户端自己的 <code>ctx.clientWorld()</code>，并且 <code>requireLocal(...)</code> 检查通过；服务端读状态、或另一个参与者的快照都不能证明这个客户端看到了变化。</li>
+<li>核对前置条件：对应 client 的区块是否已加载（未加载报 <code>CLIENT_CHUNK_NOT_LOADED</code>）、玩家是否已 teleport 到可达位置并拿到/选中物品、维度是否一致、<code>setup</code>/<code>baseline</code> 等 barrier 是否全员按序通过。没有任何一方收到更新时，先查服务端动作步骤是否真的执行并且 PASS。</li>
+<li>确认 <code>-Pclients</code> 与声明一致，且各参与者能力声明覆盖了使用的门面；<code>CLIENT_WORLD_READ</code> 只允许客户端声明，<code>SERVER_*</code> 能力只在服务端。修正同步链或把观察预算调到合理值，而不是在测试里 sleep 或直接读服务端状态。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

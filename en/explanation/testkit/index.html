@@ -1,0 +1,3493 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kasugalibgroup.github.io/KasugaLib-Documentation/en/explanation/testkit/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../explanation/testkit/" hreflang="zh">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Testkit: two execution shapes, the thread bridge, and multiplayer barriers - KasugaLibNext Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testkit-two-execution-shapes-the-thread-bridge-and-multiplayer-barriers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="KasugaLibNext Documentation" class="md-header__button md-logo" aria-label="KasugaLibNext Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KasugaLibNext Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testkit: two execution shapes, the thread bridge, and multiplayer barriers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../explanation/testkit/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="KasugaLibNext Documentation" class="md-nav__button md-logo" aria-label="KasugaLibNext Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KasugaLibNext Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLibNext Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies and Runtime Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/minimal-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minimal Example Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven getting started: from an empty directory to a moving block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/guide-content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path 1: adding content with data-driven files (organization and best practices)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/guide-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension guide: what you have to write Java for (How-to)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/offline-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offscreen Output and Multi-Camera Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and Verification Entries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/wardrobe-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Asset Wardrobe Swap and MC Equipment Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/anchors.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anchor and Minecraft equipment attachment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/camera-animation.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera Control and Animation Tracks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/cameras.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player / Free / Fixed Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/configuration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Registration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data-Driven Registration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/schema.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven JSON format specification (schema)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-registration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven registration-phase API (JsonTreeBuilder, index, and content dispatch)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-extension.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven extension API (TypeHandler, BuildContext, and property parsers)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-diagnostics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Diagnostics API (Diagnostics, Commands, and Error Classification)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-reload.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Reload API (Including the Assertable Pure-Function Surface and Call Examples)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/effect-rendering.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kasuga Custom Rendering Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/effects-and-postfx.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Effects and Post-Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/extensions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Point Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/formula/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/frame-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MC final frame offscreen output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/fsm.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machine and Animation Clip JSON Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/lifecycle.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle and Initialization Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/minecraft-model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minecraft outfit resources and instance switching API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/mmd-ragdoll.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX and glTF Ragdoll Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model assembly and outfit cache API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model-posing.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generic model posing and animation API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/modelling/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelling Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/multi-camera-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-camera output contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/multiplexer.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Variant Selection (Multiplexer) Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pbr.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLib PMX → PBR Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/physics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics, IK, and ModelTickLoop API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/render-alpha-passes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Material Alpha Rendering Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/render-scheduling.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model render scheduling (Render Scheduling)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/rendering-backends.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering backend integration reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/shader-dsl.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java Shader DSL Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/sidedness.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sidedness Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/skeleton-dynamics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeleton Dynamics API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/uml-render-framework.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML rendering framework and backend interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/volumetric-clouds.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky Volumetric Clouds and Cumulonimbus Instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanations and Design
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanations and Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera-animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How cameras and the shared animation timeline work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How data-driven registration works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../effect-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How custom render pipelines work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frame-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How final frame output works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fsm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the layered animation state machine works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mmd-ragdoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How MMD and glTF Ragdoll Adaptation Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-subsystems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Model subsystem format boundaries work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiplexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model variant selection works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../offline-rendering-and-multi-cam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How offscreen rendering, multi-camera, and shared output work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pbr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How PMX stylized PBR baking works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Native Physics and the Pose Pipeline Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../render-alpha-passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model material alpha rendering works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../render-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model visibility and render scheduling work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rendering-backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the boundary between rendering modules and the graphics API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeleton-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How generic skeleton physics, IK, and closure constraints work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threading Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uml-render-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the UML render framework and resource ownership work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../volumetric-clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How multi-layer volumetric cloud rendering works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../meta/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project and Version Information
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project and Version Information
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog and Version Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Compatibility Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chinese-English Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License and Redistribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consumers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/wardrobe-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wardrobe Example Verification Record and Performance Baseline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problems-it-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problems it solves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-execution-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two execution shapes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The two execution shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-instance-one-client-jvm-with-an-integrated-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-instance: one client JVM with an integrated server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiplayer-one-dedicated-server-plus-n-real-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplayer: one dedicated server plus N real clients
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-two-versions-instead-of-wrapping-single-instance-into-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why two versions instead of wrapping single-instance into v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#process-and-thread-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process and thread model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Process and thread model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-bridge-queues-times-out-and-returns-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the bridge queues, times out, and returns exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-a-caller-already-on-the-target-thread-runs-inline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a caller already on the target thread runs inline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-cross-thread-synchronous-waits-are-rejected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why cross-thread synchronous waits are rejected
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiplayer-topology-and-barriers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplayer topology and barriers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiplayer topology and barriers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-alignment-is-by-epoch-not-by-equal-tick-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why alignment is by epoch, not by equal tick counts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-passing-a-barrier-does-not-mean-state-is-synchronised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why passing a barrier does not mean state is synchronised
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-stdio-only-carries-lifecycle-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why stdio only carries lifecycle fallback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fast-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fast failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-and-verdicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports and verdicts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reports and verdicts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pass-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pass conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-the-three-closures-must-stay-distinct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the three closures must stay distinct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known boundaries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#not-implemented" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not implemented
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="testkit-two-execution-shapes-the-thread-bridge-and-multiplayer-barriers">Testkit: two execution shapes, the thread bridge, and multiplayer barriers<a class="headerlink" href="#testkit-two-execution-shapes-the-thread-bridge-and-multiplayer-barriers" title="Permanent link">&para;</a></h1>
+<p>Testkit answers not "how do I run an assertion in a JVM" but "how does a test own game time, and how does it prove that what it saw really came from the game itself".
+It offers two execution shapes: <strong>single-instance</strong> (one client JVM with its integrated server, report schema v1) and <strong>multiplayer</strong> (one dedicated server plus N real clients, report schema v2).
+Both shapes share the same thread bridge and tick-budget semantics, but their evidence sources, topologies, and pass rules differ.</p>
+<h2 id="the-problems-it-solves">The problems it solves<a class="headerlink" href="#the-problems-it-solves" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Mechanism</th>
+<th>Visible outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests must advance by game ticks, not by sleeping on the wall clock</td>
+<td><code>ThreadBridgeRuntime</code> queues callbacks into a target tick queue; timeouts are counted in ticks and in wall clock</td>
+<td>Results do not drift with machine load</td>
+</tr>
+<tr>
+<td>One suite must run quickly on an integrated server and also be verified on a real dedicated server</td>
+<td>Two host paths: <code>ClientServerBackend</code> for single-instance, <code>MultiplayerRuntime</code> for multiplayer</td>
+<td>Fast path and real topology each get their own report</td>
+</tr>
+<tr>
+<td>Client and server code must compare state at the same point</td>
+<td>Multiplayer barrier <code>Arrive → Commit → CommitSeen → Advance</code></td>
+<td>Every participant is released on the same epoch</td>
+</tr>
+<tr>
+<td>Process crashes, disconnects, and tick stalls must fail immediately instead of waiting out a timeout</td>
+<td>Heartbeats, pulses, connection hooks, and launcher observation as four independent channels</td>
+<td>The failure names the participant that broke</td>
+</tr>
+<tr>
+<td>A pass must be independently re-checkable</td>
+<td>Each game host writes its own report; the launcher only validates and aggregates</td>
+<td><code>PASS</code> is never one process's word</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-two-execution-shapes">The two execution shapes<a class="headerlink" href="#the-two-execution-shapes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Single-instance (schema v1)</th>
+<th>Multiplayer (schema v2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topology</td>
+<td>One client JVM; the integrated server lives in the same process</td>
+<td>One dedicated server plus N client JVMs</td>
+</tr>
+<tr>
+<td>Entry point</td>
+<td><code>TestkitMod</code> calls <code>TestProcessHost.arm()</code> on <code>FMLLoadCompleteEvent</code></td>
+<td><code>MultiplayerMod</code> calls <code>MultiplayerRuntime.arm()</code> on <code>FMLLoadCompleteEvent</code></td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>System properties <code>lattice.test.*</code> are present</td>
+<td>System property <code>lattice.mp.topologyRunId</code> is present</td>
+</tr>
+<tr>
+<td>Connection</td>
+<td>In-memory connection, no real login</td>
+<td>Real TCP to <code>127.0.0.1:port</code> with <code>online-mode=false</code></td>
+</tr>
+<tr>
+<td>Reports</td>
+<td><code>report.json</code> (execution) plus <code>summary.json</code> (aggregate)</td>
+<td>Per-participant <code>report.json</code>, <code>topology-report.json</code>, <code>summary.json</code></td>
+</tr>
+<tr>
+<td>Orchestrator</td>
+<td><code>GradleTestTask</code></td>
+<td><code>MultiplayerExecution</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="single-instance-one-client-jvm-with-an-integrated-server">Single-instance: one client JVM with an integrated server<a class="headerlink" href="#single-instance-one-client-jvm-with-an-integrated-server" title="Permanent link">&para;</a></h3>
+<p><code>TestProcessHost</code> is the single owner of client-side events. It first builds a <code>TestLaunchConfig</code> from system properties, then checks readiness after every client tick:
+the client world and player exist, the integrated server exists, the server side already has the matching <code>ServerPlayer</code>, both worlds are non-null, and no screen or overlay is open.
+Once ready it verifies the fixture, then starts <code>TestRunner</code> on a dedicated <code>lattice-test-runner</code> thread and installs a <code>TestLifecycleWatchdog</code> for that thread at the same moment.
+The process exit code is the test verdict: <code>TestRunner</code> writes the report and the host calls <code>System.exit(exit)</code>.</p>
+<p>Three easily overlooked actions are mandatory:</p>
+<ul>
+<li><strong>Backup confirmation</strong>: entering an unbacked world through <code>quickPlay</code> raises the vanilla <code>BackupConfirmScreen</code>. The host accepts exactly one <code>selectWorld.backupJoinConfirmButton</code>, presses it, and expects the screen to be gone within 5 seconds, otherwise the run fails in <code>WORLD_READY</code>.</li>
+<li><strong>Fixture verification</strong>: the real world directory, the <code>DataVersion</code> in <code>level.dat</code>, and the dimension set must all match the launch parameters. A mismatch fails immediately instead of letting the test body "pass" on the wrong world.</li>
+<li><strong>Readiness budget</strong>: no ready world within 360 seconds is <code>WORLD_READY_TIMEOUT</code>, because that budget covers resource loading and world generation, not test logic.</li>
+</ul>
+<p><code>ClientServerBackend</code> implements both <code>GameOperations</code> and <code>ThreadBridgeRuntime.Dispatcher</code>: it owns two <code>TickQueue</code>s driven by <code>ClientTickEvent.Post</code> and <code>ServerTickEvent.Post</code>, tracking a tick counter and a heartbeat for each.
+The integrated server shares the process and class loader with the client, so server logic is reachable from the test thread through <code>IntegratedServer</code>. That is exactly why the single-instance shape is fast, and why it cannot validate a real network path.</p>
+<h3 id="multiplayer-one-dedicated-server-plus-n-real-clients">Multiplayer: one dedicated server plus N real clients<a class="headerlink" href="#multiplayer-one-dedicated-server-plus-n-real-clients" title="Permanent link">&para;</a></h3>
+<p>There is no separate "test process" here: every participant is an ordinary game JVM.
+When <code>runInGameTests</code> sees <code>-Ptopology=dedicated</code> it hands control to <code>MultiplayerExecution</code>, which exports ModDevGradle-generated launch scripts through the child build task <code>exportTestkitMultiplayerLaunch</code> and then starts <code>server:0</code>.
+After the server is ready it substitutes the real port into each client's <code>--quickPlayMultiplayer 127.0.0.1:PORT</code> argument file and starts the clients.
+Each JVM reads <code>lattice.mp.*</code> system properties into <code>ParticipantLaunchConfig</code>, loads and verifies <code>META-INF/lattice/test-manifest-v2.json</code>, and waits for its own world to become ready.</p>
+<p>Before declaring readiness the server additionally checks: world path and <code>DataVersion</code> match, the dimension set matches, the spawn chunk is loaded, the listening address is a loopback address, and two consecutive ticks stay stable.
+A client checks: it is not an integrated server, the connection is not an in-memory one, the remote port equals the agreed port, and the <code>ClientLevel</code> really contains this player with its chunk loaded.
+Together these checks rule out "it looks connected, but it connected to a leftover process from the previous topology".</p>
+<p>All state exchange between participants goes through a Minecraft custom payload (<code>SessionPayload</code>, protocol <code>testkit-mp/1</code>), never through a side channel.</p>
+<h3 id="why-two-versions-instead-of-wrapping-single-instance-into-v2">Why two versions instead of wrapping single-instance into v2<a class="headerlink" href="#why-two-versions-instead-of-wrapping-single-instance-into-v2" title="Permanent link">&para;</a></h3>
+<p>Because the two shapes can honestly claim different facts, and forcing them together would manufacture false evidence:</p>
+<ol>
+<li><strong>Same-process and real-network are not the same test.</strong> The integrated server has no login handshake, no position acknowledgement, and no latency; multiplayer has all three. Wrapping the single-instance report as v2 would mean forging <code>rosterDigest</code> and <code>finalCommitId</code> for an execution that has no roster and no commit.</li>
+<li><strong>v2 fields only hold when every participant lives independently.</strong> <code>participant.process.pid</code>, <code>processExitCode</code>, <code>rosterDigest</code>, and per-epoch <code>commitId</code> all require "each JVM writes its own account; the launcher may observe but never author". A single process cannot produce that structure.</li>
+<li><strong>The reverse is just as wrong.</strong> Giving every single-instance test a dedicated server would turn a run of seconds into a full server-plus-client bootstrap and would make fast failure worse.</li>
+<li><strong>Report version is bound to shape, so readers can trust it.</strong> <code>selectionReason</code>, <code>unrunBackends</code>, and <code>declaredCapabilities</code> in v1 describe which backend was chosen for one request and which were left unrun; v2 describes who was alive in one fixed topology and which epoch they agreed on. The two documents do different jobs.</li>
+</ol>
+<p>This yields a boundary rule: <strong>no new capability may exist only in v1.</strong> A new observable capability must either be expressible in the v2 participant report, or be explicitly recorded in the v1 report as omitted coverage through <code>notes</code>/<code>omittedCoverage</code>, with a stated reason.
+Two known asymmetries exist today: screenshots and logical keyboard/mouse input are single-instance only, while client-world observation and network barriers are multiplayer only.
+Neither is silent: single-instance-only capabilities are rejected with <code>ROLE_API_NOT_AVAILABLE</code> on the multiplayer side, and multiplayer-only capabilities do not exist at all in v1's closed capability set (<code>ReportModels.TEST_CAPABILITIES</code> has neither <code>CLIENT_WORLD_READ</code> nor <code>NETWORK_BARRIER</code>).
+Note that this rule is currently enforced by report convention and rejection paths; <strong>no compile-time or runtime assertion prevents someone from adding a v1-only capability</strong> (not implemented).</p>
+<h2 id="process-and-thread-model">Process and thread model<a class="headerlink" href="#process-and-thread-model" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Owner</th>
+<th>Responsibility</th>
+<th>Must not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>client thread</td>
+<td>Minecraft main loop</td>
+<td>Client tick, input injection, frame readback</td>
+<td>Block waiting for a server tick</td>
+</tr>
+<tr>
+<td>server thread</td>
+<td>Integrated server or dedicated server</td>
+<td>Server tick, authoritative world state</td>
+<td>Synchronously wait for a client tick</td>
+</tr>
+<tr>
+<td>testkit runner</td>
+<td>Created by <code>TestProcessHost</code> / <code>MultiplayerRuntime</code></td>
+<td>Run the test body, write reports</td>
+<td>Touch world objects directly</td>
+</tr>
+<tr>
+<td>watchdogs</td>
+<td>Dedicated daemon threads</td>
+<td>Readiness, lifecycle, cleanup, bridge heartbeat</td>
+<td>Advance game state</td>
+</tr>
+</tbody>
+</table>
+<p>The test body always runs on the runner thread and only reaches game threads through <code>ThreadBridge</code>. That is the starting point of the whole design: game objects are touched only on their own tick thread.</p>
+<h3 id="how-the-bridge-queues-times-out-and-returns-exceptions">How the bridge queues, times out, and returns exceptions<a class="headerlink" href="#how-the-bridge-queues-times-out-and-returns-exceptions" title="Permanent link">&para;</a></h3>
+<p><code>ThreadBridgeRuntime.call(target, action, timeoutTicks)</code> proceeds as follows:</p>
+<ol>
+<li>Fetch the dispatcher and check that it still accepts submissions (<code>acceptsSubmissions</code>).</li>
+<li>If the caller is already on the target thread (<code>currentTarget</code> or <code>isTargetThread</code>), <strong>run the action inline</strong>.</li>
+<li>Otherwise reject a cross-thread synchronous wait (see below).</li>
+<li>Compute <code>deadlineTick = startTick + timeoutTicks</code>, submit to the target <code>TickQueue</code>, and wait for the future.</li>
+</ol>
+<p>A <code>TickQueue</code> is drained only on its tick thread: one-shot tasks run FIFO, repeated tasks run once per tick while decrementing their remaining count, and any task with <code>tick &gt; deadline</code> fails with <code>TIMEOUT: callback missed target tick deadline</code> rather than hanging forever.
+The waiting side also runs a 50 ms monitor that fails early in three ways: the dispatcher is closing (<code>TargetThreadUnavailable("Test host is closed")</code>), the target heartbeat has not advanced for 2 seconds (<code>TargetThreadUnavailable("... heartbeat did not advance for 2 seconds")</code>), or the wall-clock budget of <code>max(5s, ticks × 250ms)</code> expired (<code>TestTimeout</code>).
+On cancellation it calls <code>dispatcher.onWaitCancelled(target)</code>; the single-instance implementation uses this to release keys and mouse buttons that are still held — otherwise one timeout would leak "W is held down" into the next step.</p>
+<p>Exceptions travel back through the future unchanged: the cause of an <code>ExecutionException</code> is unwrapped and rethrown, <code>Error</code> stays an <code>Error</code>, everything else becomes a <code>RuntimeException</code>.
+The test body therefore sees exactly the failure type that was thrown on the target thread, and the report keeps the original stack trace.</p>
+<h3 id="why-a-caller-already-on-the-target-thread-runs-inline">Why a caller already on the target thread runs inline<a class="headerlink" href="#why-a-caller-already-on-the-target-thread-runs-inline" title="Permanent link">&para;</a></h3>
+<p>Because the tick thread is single-threaded. If the caller is itself inside the client tick, queueing onto the client queue means waiting for "the next tick to drain the queue" — while it blocks the current tick, so the queue can never drain.
+Running inline avoids that self-deadlock and matches the semantics: the caller asked for "do this on the client thread", and that is already true.</p>
+<h3 id="why-cross-thread-synchronous-waits-are-rejected">Why cross-thread synchronous waits are rejected<a class="headerlink" href="#why-cross-thread-synchronous-waits-are-rejected" title="Permanent link">&para;</a></h3>
+<p><code>rejectCrossWait</code> throws <code>CrossThreadWaitRejected</code> as soon as it sees "the caller is already on another target thread and wants to synchronously wait for this one"; <code>ticks()</code> rejects unconditionally when called on the target thread.
+The deadlock is mutual in both directions: the client thread waits for a server tick while the server tick waits for the client to finish sending, and the reverse holds too.
+If such waits were allowed, the symptom would be a timeout instead of a deterministic failure, which is far more expensive to diagnose. <strong>Synchronous waiting is legal in exactly one direction: from the test thread to a game thread.</strong></p>
+<p>Shutdown has a budget as well: <code>ClientServerBackend.close()</code> closes both queues, cancels unfinished work, and waits at most 2 seconds for the drain. On timeout it records <code>BRIDGE_DRAIN_TIMEOUT</code> and turns the exit code into a failure instead of pretending the shutdown was clean.</p>
+<h2 id="multiplayer-topology-and-barriers">Multiplayer topology and barriers<a class="headerlink" href="#multiplayer-topology-and-barriers" title="Permanent link">&para;</a></h2>
+<p>The <code>testkit-mp/1</code> message set is closed: <code>HELLO</code>, <code>START</code>, <code>PULSE</code>, <code>ARRIVE</code>, <code>RELEASE</code>, <code>ACK</code>, <code>ADVANCE</code>, <code>DONE</code>, <code>FINAL_COMMIT</code>, <code>ABORT</code>.
+Every message carries <code>protocol</code>, <code>runId</code>, <code>topologyRunId</code>, <code>testId</code>, <code>manifestDigest</code>, <code>generation</code>, <code>sessionToken</code>, the sender's <code>participant</code>, and an optional <code>rosterDigest</code>.
+The receiver verifies each one; any mismatch is <code>SESSION_IDENTITY_OR_VERSION_MISMATCH</code>, <code>SESSION_TOKEN_MISMATCH</code>, <code>PARTICIPANT_CONNECTION_MISMATCH</code>, or <code>ROSTER_DIGEST_MISMATCH</code>, and aborts.
+The redundancy is deliberate: multiple JVMs may share ports, disks, and leftover processes from a previous run, and a token plus a digest are identities that do not depend on timing.</p>
+<h3 id="phases">Phases<a class="headerlink" href="#phases" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Initiator</th>
+<th><code>SessionCoordinator</code> reaction</th>
+<th>Local participant action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READY</code> / <code>HELLO</code></td>
+<td>Every participant</td>
+<td>Record <code>ParticipantId → UUID</code>; once all are present, send <code>START</code></td>
+<td>Verify the roster and digest, bind each participant's UUID, start the runner</td>
+</tr>
+<tr>
+<td>Arrive (<code>ARRIVE</code>)</td>
+<td>The participant reaching the barrier</td>
+<td>Once all are present, generate <code>commitId</code> and broadcast <code>RELEASE</code></td>
+<td>Record the local arrive tick</td>
+</tr>
+<tr>
+<td>Commit (<code>RELEASE</code>)</td>
+<td>Server</td>
+<td>Record that generation's commit id and wait for all acknowledgements</td>
+<td>Record <code>commitId</code>, <code>commitTick</code>, <code>commitServerTick</code> and reply <code>ACK</code></td>
+</tr>
+<tr>
+<td>CommitSeen (<code>ACK</code>)</td>
+<td>Participant</td>
+<td>With all <code>ACK</code>s, write <code>committed[epoch]</code>, run <code>epoch++</code>, clear arrivals and acks, broadcast <code>ADVANCE</code></td>
+<td>Only record the commit id it has seen</td>
+</tr>
+<tr>
+<td>Advance (<code>ADVANCE</code>)</td>
+<td>Server</td>
+<td>Move on to the next barrier</td>
+<td>Verify the commit id, complete the barrier future, <code>localEpoch++</code></td>
+</tr>
+<tr>
+<td><code>DONE</code> → <code>FINAL_COMMIT</code></td>
+<td>All participants</td>
+<td>Generate the final commit id once every epoch is complete</td>
+<td>Write the candidate report</td>
+</tr>
+</tbody>
+</table>
+<p><code>SessionCoordinator</code> is a pure state machine: it depends on neither Minecraft nor transport, runs only on the server tick, and is idempotent for duplicate arrivals (<code>at &lt; epoch</code> with the same barrier name), so a replay cannot corrupt the epoch.</p>
+<h3 id="why-alignment-is-by-epoch-not-by-equal-tick-counts">Why alignment is by epoch, not by equal tick counts<a class="headerlink" href="#why-alignment-is-by-epoch-not-by-equal-tick-counts" title="Permanent link">&para;</a></h3>
+<p>Participants are independent JVMs whose tick cadence, load times, and GC pauses all differ; requiring "everyone arrives on tick 137" is neither implementable nor meaningful.
+An epoch plus a barrier name forms the logical alignment point: one epoch accepts one barrier, everyone must report the same name, and once all are present the server issues a single <code>commitId</code> for that generation.
+Tick numbers are kept only as evidence — <code>localArriveTick</code>, <code>localCommitTick</code>, <code>commitServerTick</code> — to explain who lagged, not to decide pass or fail.
+<code>commitServerTick</code> is compared across participants, because it comes from the same server tick that produced one <code>ADVANCE</code>, so equality is strong evidence of topological alignment; equal local ticks are never required.</p>
+<h3 id="why-passing-a-barrier-does-not-mean-state-is-synchronised">Why passing a barrier does not mean state is synchronised<a class="headerlink" href="#why-passing-a-barrier-does-not-mean-state-is-synchronised" title="Permanent link">&para;</a></h3>
+<p>A barrier guarantees that every participant reached this point in the code; it does not guarantee that a client has already received the state the server sent before that moment.
+Client state still has to travel through packets, chunk loading, and entity tracking, so the tick after the barrier can still hold stale values.
+Client-side observation is therefore always conditional: <code>TestClientWorld.awaitBlock</code> and <code>TestClientPlayerObserver.await</code> use <code>StableObservation</code> to require <strong>equal state across N distinct consecutive ticks</strong> (default <code>stableTicks = 3</code>) and throw <code>ClientObservationTimeout</code> when the tick budget runs out, together with the last sample, the ticks already waited, and the actual consecutive-stable count.
+Equal timestamps are deliberately excluded from the stability rule: sampling the same object twice within one tick does not count as stable.</p>
+<h3 id="why-stdio-only-carries-lifecycle-fallback">Why stdio only carries lifecycle fallback<a class="headerlink" href="#why-stdio-only-carries-lifecycle-fallback" title="Permanent link">&para;</a></h3>
+<p>stdin carries exactly three actions: <code>ABORT &lt;participant&gt;</code>, <code>PREPARE_SHUTDOWN</code>, <code>SHUTDOWN</code> (through the <code>testkit_mp</code> console command on the server and the control-line reader on clients), and all of them are "close or kill".
+stdout carries only <code>TESTKIT_MP {json}</code> events (<code>BOOT</code>, <code>READY</code>, <code>PULSE</code>, <code>SESSION_START</code>, <code>BARRIER_*</code>, <code>DONE</code>, <code>CANDIDATE_WRITTEN</code>, <code>CLOSING</code>, <code>SHUTDOWN</code>, <code>FAIL</code>) for the launcher's bookkeeping and evidence assembly.
+Test state never travels these channels: they offer no ordering guarantee relative to Netty and no backpressure, so a truncated or buffered log cannot distinguish "it did not happen" from "it was not printed".
+State must be ordered together with the very connection the mod uses, otherwise barrier ordering means nothing.</p>
+<h2 id="fast-failure">Fast failure<a class="headerlink" href="#fast-failure" title="Permanent link">&para;</a></h2>
+<p>Four failure classes each have an independent detector, and each names who broke:</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Detector</th>
+<th>Criterion</th>
+<th>Propagation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process exit</td>
+<td>Launcher <code>process.onExit()</code></td>
+<td>Any unexpected exit code</td>
+<td><code>PROCESS_EXIT</code> event becomes <code>group.failure</code>; reports settle as <code>process_crashed</code> or <code>peer_aborted</code></td>
+</tr>
+<tr>
+<td>Connection loss</td>
+<td><code>channelInactive</code> pipeline hook and client connection check</td>
+<td>Not already in a shutdown flow</td>
+<td><code>CONNECTION_DISCONNECTED</code> then an abort broadcast</td>
+</tr>
+<tr>
+<td>Tick stall</td>
+<td><code>MultiplayerRuntime.monitor()</code></td>
+<td>Own tick unchanged for 2 s (<code>TARGET_TICK_STALLED</code>); a peer's reported tick unchanged for 2 s (<code>PARTICIPANT_TICK_STALLED</code>)</td>
+<td>Immediate abort instead of waiting out the barrier timeout</td>
+</tr>
+<tr>
+<td>Heartbeat loss</td>
+<td>Same monitor, plus the launcher's pulse table</td>
+<td>One pulse every 250 ms; 2 s without one (<code>PULSE_INTERRUPTED</code>)</td>
+<td>Abort broadcast, and the launcher fails the group in the same loop</td>
+</tr>
+</tbody>
+</table>
+<p>The single-instance equivalents are the 2 s bridge heartbeat, the 360 s readiness budget, the 600 s lifecycle budget, the 5 s cleanup budget, and <code>max(5s, ticks × 250ms)</code> per step.
+Multiplayer adds: 30 s for HELLO, a 60 s barrier wall clock (the <code>SessionCoordinator</code> deadline starts only at the first <code>arrive</code> of that epoch, so an epoch nobody reaches cannot hang forever), 60 s for <code>FINAL_COMMIT</code>, 30 s after <code>PREPARE_SHUTDOWN</code>, a 1.5 s abort grace before forced kill, 1200 s for compilation, and 1800 s for a whole topology.</p>
+<p>These numbers are trade-offs, not physical constants: the 250 ms pulse interval sets the lower bound on failure detection, the 2 s stall threshold balances "fast enough not to waste CI time" against "tolerant enough to cross GC and chunk loading", and the 5 s cleanup budget covers a normal <code>cleanup()</code> while preventing a wedged process from contaminating later tests.
+Changing them changes the failure modes of CI and should be reviewed as a design change.</p>
+<h2 id="reports-and-verdicts">Reports and verdicts<a class="headerlink" href="#reports-and-verdicts" title="Permanent link">&para;</a></h2>
+<h3 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h3>
+<p>Schema v1 (single-instance) has two layers:</p>
+<ul>
+<li><strong>execution</strong>: the game host writes its own <code>report.json</code> with <code>testId</code>, <code>backend</code>/<code>selectedBackend</code>/<code>declaredBackends</code>, <code>requestedBackend</code>, <code>selectionReason</code>, <code>unrunBackends</code>, <code>declaredCapabilities</code>/<code>backendCapabilities</code>, <code>environment</code>, <code>fixture</code>, <code>cleanupStatus</code>, <code>summary</code>, <code>result.steps</code>, <code>screenshots</code>, and <code>notes</code>.</li>
+<li><strong>aggregate</strong>: <code>GradleTestTask</code> writes <code>summary.json</code> with references and counters only, and <code>TestkitReport.validateAggregate</code> asserts "exactly one reference per plan item" and "counters match the references".</li>
+</ul>
+<p>Schema v2 (multiplayer) has three layers:</p>
+<ul>
+<li><strong>participant</strong>: each game JVM writes a candidate report with <code>reportOrigin = game_host</code>, <code>rosterDigest</code>, <code>session.barriers[]</code>, <code>session.finalCommitId</code>, and <code>process.pid</code>.</li>
+<li><strong>topology</strong>: one <code>topology-report.json</code> per test group, with <code>participantReports</code> references, <code>missingCount</code>, <code>notStartedCount</code>, <code>finalCommitId</code>, and <code>rosterDigest</code>.</li>
+<li><strong>aggregate</strong>: one <code>summary.json</code> per run, referencing every topology.</li>
+</ul>
+<p>The launcher never authors a participant's steps or verdict. It does three things: verify the candidate's identity against the launch plan it holds (<code>ReportV2.identity</code>), cross-check with what it actually observed (PID, UUID, fixture), and fill in the fields only it can know (<code>processExitCode</code>, <code>processTermination</code>, <code>durationMs</code>, copied <code>console.log</code>/<code>client.log</code>).</p>
+<h3 id="pass-conditions">Pass conditions<a class="headerlink" href="#pass-conditions" title="Permanent link">&para;</a></h3>
+<p>A single-instance PASS requires: host report <code>status = PASS</code>, <code>terminalState = completed</code>, at least one step and all steps PASS, <code>cleanupStatus = completed</code>, no failure, <code>exitCode = 0</code>, and an <strong>observed</strong> exit code of 0.
+<code>reconcile</code> enforces the last part: if the host wrote PASS but the process exited non-zero, the launcher preserves the original as <code>report.pre-crash.json</code> and overwrites it with a synthetic <code>process_crashed</code> report.</p>
+<p>A multiplayer PASS requires: all N+1 participant reports <code>PASS</code> with <code>reportOrigin = game_host</code>, <code>missingCount = 0</code>, <code>notStartedCount = 0</code>, one identical <code>finalCommitId</code> across participants, one identical <code>rosterDigest</code>, identical <code>commitId</code> and <code>commitServerTick</code> per epoch across participants, plus launcher-side exit codes of 0 for everyone, <code>server:0</code> as the last entry in the shutdown order, and all shutdown acknowledgements present.</p>
+<p>Why it must be "N+1 raw reports plus one finalCommitId":</p>
+<ul>
+<li>Only the process that wrote a report can claim "I saw this". The launcher cannot say what a client saw, nor who the server received an <code>ACK</code> from.</li>
+<li><code>finalCommitId</code> identifies the last committed generation of one session. If participants each PASS on different generations, the set is N unrelated successes, not one successful multiplayer execution.</li>
+<li><code>rosterDigest</code> pins down "who is who in this generation", preventing reuse of old reports across runs or topologies.</li>
+</ul>
+<h3 id="why-the-three-closures-must-stay-distinct">Why the three closures must stay distinct<a class="headerlink" href="#why-the-three-closures-must-stay-distinct" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Evidence handling</th>
+<th>Terminal state</th>
+<th>Why it is separate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing member</td>
+<td>Launcher synthesizes a report for that member with <code>reportOrigin = launcher_synthetic</code> and <code>processTermination = not_started</code></td>
+<td><code>preflight_rejected</code> / <code>session_failed</code>, counted in <code>missingCount</code></td>
+<td>The member never ran, so no step evidence exists at all; merging it with "ran and failed" hides configuration or launch problems</td>
+</tr>
+<tr>
+<td>Bad report</td>
+<td>Preserve the original as <code>report.invalid.json</code> (keeping the observed <code>schemaVersion</code> and the parse error) and synthesize <code>report_validation_failed</code></td>
+<td><code>report_validation_failed</code></td>
+<td>The host finished but produced untrustworthy evidence; merging it with ordinary failures turns a report-format regression into an apparent logic failure</td>
+</tr>
+<tr>
+<td>PASS then crash</td>
+<td>Preserve the PASS report as <code>report.pre-crash.json</code> and rewrite status to <code>FAIL</code></td>
+<td><code>process_crashed</code>, or <code>peer_aborted</code> when a peer requested the abort</td>
+<td>The verdict happened while the process was alive; the crash happened afterwards. Both must be kept, otherwise "the test was wrong" and "the test was right but the process was dirty" are indistinguishable</td>
+</tr>
+</tbody>
+</table>
+<p>The single-instance counterparts are <code>host_report_missing</code> (non-zero exit with no report), <code>report_missing</code> (clean exit with no report), <code>report_invalid</code> (present but unverifiable), and <code>passedThenCrashed</code>. The rule is the same: <strong>a verdict always needs two independent evidences — the host's own account and the launcher's observation — and one missing evidence blocks PASS.</strong></p>
+<h2 id="known-boundaries">Known boundaries<a class="headerlink" href="#known-boundaries" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No pathfinding.</strong> <code>moveToward</code> only maps a direction to the forward/back/left/right key states; the actual displacement comes from vanilla movement. When a test needs an exact position it uses <code>teleport</code> and waits for the position acknowledgement instead of computing a route.</li>
+<li><strong>Client observation reads only its own world.</strong> <code>TestClientWorld</code> reads <code>client.level</code> and never queries the server; <code>DedicatedPlayerBackend</code> on the server side cannot observe any client state either. Comparing "what the client sees" with "what the server has" requires sampling both sides and comparing explicitly.</li>
+<li><strong>Server-side direct calls drop client-side validation.</strong> When <code>useItemOn</code>, <code>useItem</code>, <code>attack</code>, or <code>interactEntity</code> run directly on the server, they bypass client prediction, real OS input, and the real packet sequence; <code>omittedCoverage</code> records <code>CLIENT_BLOCK_PREDICTION</code>, <code>CLIENT_OS_INPUT</code>, <code>REAL_USE_ITEM_ON_PACKET_SEQUENCE</code> and similar items. Such a step validates server rules, not the full player path.</li>
+<li><strong>Renderer mods are off by default in test runs.</strong> <code>library</code>'s <code>localRuntime</code> puts Iris/Sodium on the runtime classpath only when no testkit selector (<code>lattice.test.id</code> and friends) is present, or when <code>-PlatticeRendererMods=true</code> is explicit; when they are off, the synthetic note records <code>RENDERER_MODS_DISABLED</code> and the host adds a <code>RENDERER_MODS_ENABLED</code>/<code>_DISABLED</code> note based on what actually loaded. A PASS therefore says nothing about the production Sodium/Iris chain; covering that chain means enabling them explicitly and accepting their own instability.</li>
+<li><strong>N ≥ 3 and parallel groups are constrained by resources, physically.</strong> Each participant JVM defaults to <code>-Xmx2G</code> and the Gradle launcher stays resident as well; topologies run <strong>serially</strong> (<code>MultiplayerExecution</code> runs one group at a time) while participants within a group run concurrently. Raising N increases memory, CPU, port, and world-directory contention together, so the practical ceiling comes from the machine, not the protocol; the protocol only requires the roster to be exactly <code>server:0</code> plus <code>client:0..N-1</code>.</li>
+<li><strong>Windowed and headless modes share the same host path.</strong> They differ only in ModDevGradle launch arguments (<code>lattice.headless=hidden</code> and friends), and the report's <code>backend</code>/<code>selectedBackend</code> records the truth; consequently a headless PASS does not automatically generalise to a windowed PASS.</li>
+</ul>
+<h2 id="not-implemented">Not implemented<a class="headerlink" href="#not-implemented" title="Permanent link">&para;</a></h2>
+<p>The following have documented conventions or rejection paths but no corresponding mechanism, and must not be read as implemented:</p>
+<ul>
+<li>Enforcement of "no new capability only in v1": screenshots (<code>capture</code>) and logical keyboard/mouse input exist only in the single-instance backend, multiplayer has no equivalent, and no compile-time or runtime assertion prevents adding more v1-only capabilities.</li>
+<li>Multiplayer <code>screenshots</code>: the participant schema in <code>ReportV2</code> keeps the field, but no multiplayer backend ever fills it.</li>
+<li>World-state synchronisation across a barrier: the barrier aligns execution points only and neither transports nor snapshots world state; cross-participant comparisons must rely on each side's observation plus explicit assertions.</li>
+<li>Parallel topology groups: the comment in <code>MultiplayerExecution</code> reads "serial topologies, concurrent participants", and running several groups at once is not implemented.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

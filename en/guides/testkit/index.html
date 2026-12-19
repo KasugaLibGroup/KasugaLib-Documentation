@@ -1,0 +1,3158 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kasugalibgroup.github.io/KasugaLib-Documentation/en/guides/testkit/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../guides/testkit/" hreflang="zh">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Testkit in-game tests - KasugaLibNext Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testkit-in-game-tests" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="KasugaLibNext Documentation" class="md-header__button md-logo" aria-label="KasugaLibNext Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KasugaLibNext Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testkit in-game tests
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../guides/testkit/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="KasugaLibNext Documentation" class="md-nav__button md-logo" aria-label="KasugaLibNext Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KasugaLibNext Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLibNext Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies and Runtime Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/minimal-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minimal Example Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven getting started: from an empty directory to a moving block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/guide-content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Path 1: adding content with data-driven files (organization and best practices)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven/guide-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension guide: what you have to write Java for (How-to)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../offline-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offscreen Output and Multi-Camera Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and Verification Entries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wardrobe-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Asset Wardrobe Swap and MC Equipment Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/anchors.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anchor and Minecraft equipment attachment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/camera-animation.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera Control and Animation Tracks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/cameras.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player / Free / Fixed Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/configuration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Registration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data-Driven Registration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/schema.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven JSON format specification (schema)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-registration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven registration-phase API (JsonTreeBuilder, index, and content dispatch)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-extension.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-driven extension API (TypeHandler, BuildContext, and property parsers)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-diagnostics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Diagnostics API (Diagnostics, Commands, and Error Classification)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data-driven/api-reload.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data-Driven Reload API (Including the Assertable Pure-Function Surface and Call Examples)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/effect-rendering.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kasuga Custom Rendering Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/effects-and-postfx.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Effects and Post-Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/extensions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Point Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/formula/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/frame-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MC final frame offscreen output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/fsm.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machine and Animation Clip JSON Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/lifecycle.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle and Initialization Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/minecraft-model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minecraft outfit resources and instance switching API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/mmd-ragdoll.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX and glTF Ragdoll Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model assembly and outfit cache API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model-posing.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generic model posing and animation API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/modelling/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelling Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/multi-camera-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-camera output contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/multiplexer.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Variant Selection (Multiplexer) Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pbr.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLib PMX → PBR Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/physics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics, IK, and ModelTickLoop API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/render-alpha-passes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Material Alpha Rendering Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/render-scheduling.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model render scheduling (Render Scheduling)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/rendering-backends.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering backend integration reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/shader-dsl.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java Shader DSL Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/sidedness.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sidedness Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/skeleton-dynamics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeleton Dynamics API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/uml-render-framework.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML rendering framework and backend interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/volumetric-clouds.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sky Volumetric Clouds and Cumulonimbus Instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../explanation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanations and Design
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanations and Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/camera-animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How cameras and the shared animation timeline work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/data-driven-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How data-driven registration works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/effect-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How custom render pipelines work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/frame-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How final frame output works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/fsm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the layered animation state machine works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/mmd-ragdoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How MMD and glTF Ragdoll Adaptation Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/model-subsystems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Model subsystem format boundaries work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/multiplexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model variant selection works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/offline-rendering-and-multi-cam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How offscreen rendering, multi-camera, and shared output work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/pbr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How PMX stylized PBR baking works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Native Physics and the Pose Pipeline Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/render-alpha-passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model material alpha rendering works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/render-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How model visibility and render scheduling work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/rendering-backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the boundary between rendering modules and the graphics API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/skeleton-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How generic skeleton physics, IK, and closure constraints work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threading Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/uml-render-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the UML render framework and resource ownership work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/volumetric-clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How multi-layer volumetric cloud rendering works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../meta/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project and Version Information
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project and Version Information
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog and Version Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Compatibility Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chinese-English Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License and Redistribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known Limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consumers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/wardrobe-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wardrobe Example Verification Record and Performance Baseline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shortest-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shortest path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparing-a-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing a save
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two forms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The two forms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#single-instance-load-save-input-movement-give-item-use-on-block-assert-screenshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single instance: load save → input movement / give item → use on block → assert → screenshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiplayer-declare-topology-server-places-a-block-clients-observe-sneak-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplayer: declare topology → server places a block → clients observe → sneak sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assertions-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assertions and evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-and-reading-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running and reading results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common failures
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="testkit-in-game-tests">Testkit in-game tests<a class="headerlink" href="#testkit-in-game-tests" title="Permanent link">&para;</a></h1>
+<p>Testkit runs tests inside real Minecraft and writes strict reports. The single-instance form uses one headless or windowed client plus an integrated server (schema v1); the multiplayer form uses one dedicated server plus N real clients (schema v2). Screenshots are evidence only and are never pixel-compared.</p>
+<h2 id="shortest-path">Shortest path<a class="headerlink" href="#shortest-path" title="Permanent link">&para;</a></h2>
+<p>Applying the <code>builder.lattice.testkit</code> plugin to a module creates the <code>inGameTest</code> source set and the <code>runInGameTests</code> task. Test sources live under <code>src/inGameTest/java</code>, fixture saves under <code>src/inGameTest/fixtures/&lt;fixtureId&gt;/</code>. The in-repo wiring is in <code>modules/library/build.gradle</code>:</p>
+<p>See the Javadoc for member signatures on <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.LatticeTestCase">LatticeTestCase</a>, <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestContext">TestContext</a>, <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestWorld">TestWorld</a>, and <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.TestPlayer">TestPlayer</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">plugins</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="s1">'builder.lattice.testkit'</span><span class="w"> </span><span class="cm">/* plus NeoForge / java and so on */</span><span class="w"> </span><span class="o">}</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">inGameTestAnnotationProcessor</span><span class="w"> </span><span class="n">project</span><span class="o">(</span><span class="nl">path:</span><span class="w"> </span><span class="s1">':modules:testkit'</span><span class="o">,</span><span class="w"> </span><span class="nl">configuration:</span><span class="w"> </span><span class="s1">'testkitProcessor'</span><span class="o">)</span>
+<span class="o">}</span>
+</code></pre></div>
+<p>A standalone composite consumer must substitute <code>cn.kycraft.lattice:testkit</code> to <code>:modules:testkit</code> in <code>settings.gradle</code>, supply <code>inGameTestCompileOnly 'cn.kycraft.lattice:testkit:1.0.0'</code> and the annotation processor dependency itself, and make testkit available at runtime in the test mod/classpath; there is currently no standalone processor Maven publication for non-composite consumption, so do not assume one exists. The annotation processor generates <code>META-INF/lattice/test-manifest-v1.json</code> at compile time; a missing manifest or a mismatch against the annotation fails before launch.</p>
+<p>A test class extends <code>LatticeTestCase</code> and carries <code>@LatticeTest</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@LatticeTest</span><span class="p">(</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"shovel-on-grass"</span><span class="p">,</span><span class="w"> </span><span class="n">fixtureId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vanilla-flat-v1"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">backends</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">ExecutionEnvironment</span><span class="p">.</span><span class="na">HEADLESS_CLIENT</span><span class="p">},</span>
+<span class="w">        </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SAVE_LOADING</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">PLAYER_STATE</span><span class="p">,</span>
+<span class="w">                </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SERVER_INTERACTION</span><span class="p">,</span><span class="w"> </span><span class="n">TestCapability</span><span class="p">.</span><span class="na">SERVER_READ</span><span class="p">})</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ShovelTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">LatticeTestCase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">TestContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SaveRef</span><span class="w"> </span><span class="n">save</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">fixtureRef</span><span class="p">().</span><span class="na">orElseThrow</span><span class="p">();</span>
+<span class="w">        </span><span class="n">step</span><span class="p">(</span><span class="s">"load"</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">world</span><span class="p">().</span><span class="na">loadFromSave</span><span class="p">(</span><span class="n">save</span><span class="p">));</span>
+<span class="w">        </span><span class="n">step</span><span class="p">(</span><span class="s">"use-and-check"</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">().</span><span class="na">getItem</span><span class="p">(</span><span class="n">ItemId</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"minecraft:iron_shovel"</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">player</span><span class="p">().</span><span class="na">selectSlot</span><span class="p">(</span><span class="n">slot</span><span class="p">);</span>
+<span class="w">            </span><span class="n">player</span><span class="p">().</span><span class="na">useItemOn</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockPos</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">            </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">"minecraft:dirt_path"</span><span class="p">,</span><span class="w"> </span><span class="n">world</span><span class="p">().</span><span class="na">getBlockData</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockPos</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)).</span><span class="na">blockId</span><span class="p">());</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The snippet keeps only the declaration, fixture load, one action, and an assertion. Add each new id to the fixture <code>fixture.json</code>'s <code>allowedTestIds</code> and every test tag to <code>allowedTags</code>. The existing passing analogue in this repository is <code>vanilla-shovel-on-grass</code> (<code>VanillaShovelOnGrassTest</code>).</p>
+<div class="highlight"><pre><span></span><code>./gradlew<span class="w"> </span>:modules:library:compileInGameTestJava
+./gradlew<span class="w"> </span>:modules:library:runInGameTests<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-PtestId<span class="o">=</span>my-shovel-on-grass<span class="w"> </span>-Pbackend<span class="o">=</span>headless_client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--no-configuration-cache<span class="w"> </span>--no-daemon<span class="w"> </span>--console<span class="o">=</span>plain
+</code></pre></div>
+<p>Exactly one of <code>-PtestId</code>, <code>-PtestClass</code>, and <code>-PtestTag</code> is required. When <code>-Pbackend</code> is omitted the first declared backend is selected; <code>-Pbackend=headless_client|windowed_client|all</code> overrides the backend or expands every declared backend; <code>gametest</code> is unavailable in the MVP. Multiplayer tests use <code>-Ptopology=dedicated</code> and must not combine it with <code>-Pbackend</code>.</p>
+<p>Authors do not annotate their own test methods with <code>@RequiresCapability</code>: it is placed on facade methods such as <code>world()</code> and <code>player()</code>, and the runtime capability guard checks both the <code>requires</code> declared by the test annotation and the capabilities supplied by the selected backend. Your job is to declare the full union used in <code>@LatticeTest(requires = ...)</code>; omitting one throws <code>CAPABILITY_NOT_AVAILABLE</code>. Every action and assertion must live inside <code>step(id, timeoutTicks, action)</code>. Nested steps are unsupported, <code>timeoutTicks</code> must be positive, and <code>id</code> must be non-blank.</p>
+<h2 id="preparing-a-save">Preparing a save<a class="headerlink" href="#preparing-a-save" title="Permanent link">&para;</a></h2>
+<p>Fixture layout:</p>
+<div class="highlight"><pre><span></span><code>modules/&lt;module&gt;/src/inGameTest/fixtures/&lt;fixtureId&gt;/
+  fixture.json
+  world.zip          # or the file named by relativePath
+</code></pre></div>
+<p><code>fixture.json</code> is a strict closed schema-v1 object with these required keys:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemaVersion</code></td>
+<td>Fixed at <code>1</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Must equal the fixture directory name and the test's <code>fixtureId</code></td>
+</tr>
+<tr>
+<td><code>relativePath</code></td>
+<td>Archive inside the fixture directory; no <code>..</code> or backslashes, no symlinks in the path</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>64 lowercase hex characters matching the archive bytes</td>
+</tr>
+<tr>
+<td><code>minecraftVersion</code></td>
+<td>Must equal the build's <code>minecraft_version</code> property</td>
+</tr>
+<tr>
+<td><code>dataVersion</code></td>
+<td><code>DataVersion</code> from <code>level.dat</code>, verified again after the world is ready</td>
+</tr>
+<tr>
+<td><code>dimensions</code></td>
+<td>At least one dimension id; compared strictly against the complete loaded dimension set when ready</td>
+</tr>
+<tr>
+<td><code>allowedTestIds</code></td>
+<td>Must contain the test id</td>
+</tr>
+<tr>
+<td><code>allowedTags</code></td>
+<td>Must contain every declared test tag</td>
+</tr>
+<tr>
+<td><code>experimentalSettings</code></td>
+<td>Boolean (required; only its type is checked)</td>
+</tr>
+<tr>
+<td><code>source</code>, <code>license</code></td>
+<td>Non-empty provenance and license text</td>
+</tr>
+</tbody>
+</table>
+<p>The archive must contain <code>level.dat</code> at its root. ZIP symlinks, absolute paths, <code>..</code> paths, backslashes, duplicate entries, and ZIP64 layout are rejected. <strong>The master archive is read-only</strong>: every execution copies it into an isolated directory and never modifies the source ZIP. The single-instance copy lives at <code>build/lattice-test/runs/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/game/saves/lattice_&lt;fixtureSlug&gt;_&lt;runId8&gt;</code> and is opened through Quick Play; <code>world().loadFromSave(save)</code> only verifies that the current copy matches the supplied <code>SaveRef</code> and cannot switch saves (otherwise <code>FixtureSwitchNotSupported</code>). The multiplayer form puts the copy at <code>build/testkit-mp/&lt;runId&gt;/&lt;topologyRunId&gt;/server-0/game/worlds/fixture</code>; clients do not own a fixture (their report says <code>fixture.not_used</code>).</p>
+<p>Practical pitfall: the repository's <code>vanilla-flat-v1</code> flat world surface is <strong>y = -61</strong> (grass at -61, player feet at -60), not the usual y = 64. Copying design-example coordinates places the player in mid-air and gets them kicked; check the surface height of any new fixture and use controlled coordinates. The fixture is shared by all tests, so do not rely on blocks or player state left in a copy by a previous run; create a new fixture or let the test prepare its own state when the initial state needs to differ.</p>
+<h2 id="the-two-forms">The two forms<a class="headerlink" href="#the-two-forms" title="Permanent link">&para;</a></h2>
+<h3 id="single-instance-load-save-input-movement-give-item-use-on-block-assert-screenshot">Single instance: load save → input movement / give item → use on block → assert → screenshot<a class="headerlink" href="#single-instance-load-save-input-movement-give-item-use-on-block-assert-screenshot" title="Permanent link">&para;</a></h3>
+<p>The snippet above shows the single-instance flow. See the Javadoc for <code>TestWorld</code> / <code>TestPlayer</code> method signatures and capability annotations; this page keeps the capability-selection rules and behavior that affects how test evidence should be interpreted:</p>
+<ul>
+<li><code>world().loadFromSave(save)</code>: <code>SAVE_LOADING</code>; verifies and loads the preloaded world copy in its isolated directory.</li>
+<li><code>player().moveToward(direction)</code> / <code>player().stopMoving()</code> / <code>world().tick()</code>: the matching combinations of <code>CLIENT_INPUT</code>, <code>PLAYER_STATE</code>, <code>WORLD_TICK</code>, and <code>PLAYER_MOVEMENT</code>. <code>moveToward</code> only holds movement keys in the current facing direction; it does not pathfind, so tick yourself and always stop input in <code>finally</code>. <code>player().teleportTo(pos)</code> is position correction, not the input path.</li>
+<li><code>player().getItem(ItemId.of("minecraft:iron_shovel"), 1)</code> writes into the first empty hotbar slot and returns the slot index (a full bar throws <code>HOTBAR_FULL</code>); <code>selectSlot(slot)</code> selects it as the main hand item. Both require <code>PLAYER_STATE</code>.</li>
+<li><code>player().useItemOn(pos)</code>: <code>SERVER_INTERACTION</code>; calls <code>ServerPlayerGameMode.useItemOn</code> directly on the integrated server without client prediction. It also automatically adds a <code>SERVER_DIRECT_USE_ITEM_ON</code> note whose <code>omittedCoverage</code> is <code>CLIENT_BLOCK_PREDICTION</code>, <code>CLIENT_OS_INPUT</code>, and <code>REAL_USE_ITEM_ON_PACKET_SEQUENCE</code>. <code>useItem</code>, <code>attack</code>, and <code>interactEntity</code> record the corresponding gaps too; <code>breakBlock</code> has no automatic note.</li>
+<li><code>world().getBlockData(pos)</code>: <code>SERVER_READ</code>; reads a <code>BlockDataSnapshot</code> (<code>blockId</code>, sorted <code>properties</code>, nullable <code>blockEntityData</code>) on the server tick boundary through the built-in <code>testkit.block</code> query. For custom domain reads use <code>world().onServerRead(ServerReadQuery.domain(adapterId, query), timeoutTicks)</code> after registering a consumer <code>TestReadAdapter</code>.</li>
+<li><code>capture(name)</code>: <code>CLIENT_RENDERING</code>; must be called inside a step. It only writes a PNG under the report directory's <code>screenshots/</code> and records metadata (step name, UTC time, client tick, resolution, player position and rotation). No image comparison happens; a failure only produces a <code>SCREENSHOT_FAILED</code> note and never changes logical PASS/FAIL. Only the first screenshot per execution is kept; when a failure occurs with no screenshot yet, the executor tries to capture the first failed step automatically.</li>
+</ul>
+<h3 id="multiplayer-declare-topology-server-places-a-block-clients-observe-sneak-sync">Multiplayer: declare topology → server places a block → clients observe → sneak sync<a class="headerlink" href="#multiplayer-declare-topology-server-places-a-block-clients-observe-sneak-sync" title="Permanent link">&para;</a></h3>
+<p>Multiplayer tests extend <code>LatticeMultiplayerTestCase</code> and use <code>@LatticeMultiplayerTest</code> to declare a fixed roster (one dedicated server plus exactly <code>clients</code> clients), explicit capabilities per participant, and barrier names. <code>ParticipantId</code> values are <code>server:0</code>, <code>client:0</code>, <code>client:1</code>, and so on.</p>
+<p>See the Javadoc for topology, participant context, and local-world reads on <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.LatticeMultiplayerTestCase">LatticeMultiplayerTestCase</a>, <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.ParticipantContext">ParticipantContext</a>, and <a href="https://lib.kycraft.cn/docs/reference/README?type=cn.kycraft.lattice.testkit.ParticipantId">ParticipantId</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@LatticeMultiplayerTest</span><span class="p">(</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"block-sync"</span><span class="p">,</span><span class="w"> </span><span class="n">fixtureId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vanilla-flat-v1"</span><span class="p">,</span><span class="w"> </span><span class="n">clients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">participants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nd">@Participant</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SERVER</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">WORLD_TICK</span><span class="p">,</span><span class="w"> </span><span class="n">SERVER_READ</span><span class="p">}),</span>
+<span class="w">                </span><span class="nd">@Participant</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLIENT</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kd">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">WORLD_TICK</span><span class="p">,</span><span class="w"> </span><span class="n">CLIENT_WORLD_READ</span><span class="p">})</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">barriers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"ready"</span><span class="p">,</span><span class="w"> </span><span class="s">"observed"</span><span class="p">})</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BlockSyncTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">LatticeMultiplayerTestCase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ParticipantContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Server changes the world; the client observes its own ClientLevel.</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">session</span><span class="p">().</span><span class="na">barrier</span><span class="p">(</span><span class="s">"ready"</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">60</span><span class="p">));</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">session</span><span class="p">().</span><span class="na">barrier</span><span class="p">(</span><span class="s">"observed"</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">60</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Every participant runs the same <code>execute</code> method and branches on <code>ctx.participant()</code>. Every declared barrier must be called by all participants in declaration order, otherwise PASS validation fails (<code>session.barriers</code> must complete one by one). Capabilities are fixed by role policy: the server may declare only <code>WORLD_TICK</code>, <code>SAVE_LOADING</code>, <code>SERVER_READ</code>, <code>SERVER_FIXTURE_CONTROL</code>, and <code>NETWORK_BARRIER</code>; a client may declare only <code>WORLD_TICK</code>, <code>PLAYER_STATE</code>, <code>CLIENT_RENDERING</code>, <code>CLIENT_INPUT</code>, <code>CLIENT_WORLD_READ</code>, and <code>NETWORK_BARRIER</code>. Declaring a capability unavailable to the role is rejected before launch (for example, a server declaring <code>CLIENT_WORLD_READ</code>). A client can control only its own <code>ctx.player()</code>; <code>ctx.player(otherId)</code> is server-only, an unknown participant reports <code>UNKNOWN_PARTICIPANT</code>, and a client controlling a remote player reports <code>ROLE_API_NOT_AVAILABLE</code>.</p>
+<p>This example has the server place the block directly on behalf of player A, verifying that the authoritative server change replicates to each client. The real repository case <code>MultiplayerBlockSyncTest</code> instead has client A call <code>ctx.player().useItemOn(Q)</code>, additionally covering the vanilla client prediction and packet path. Neither form fully covers client prediction/rollback, so state that coverage boundary in reports or commit notes.</p>
+<p>Why client assertions must read their own <code>ClientLevel</code>: <code>ctx.clientWorld()</code> samples only the observer's own client world. Snapshots carry <code>sourceParticipant</code>, <code>worldKind=client</code>, <code>dimension</code>, and <code>sampleTick</code>, and never return server state. Remote player pose and block updates replicate asynchronously; only a change observed in the observer's local world proves that player actually saw the sync, and that is what catches lost packets or rollbacks. <code>requireLocal(...)</code> additionally checks that the snapshot came from the current participant, preventing a server snapshot or another participant's sample from being treated as local client evidence.</p>
+<p>Why waits require consecutive stable ticks: <code>awaitBlock</code> / <code>player(...).await</code> take <code>(condition, tickBudget, stableTicks)</code> and require the condition to hold on <strong>consecutive, distinct</strong> client ticks with equal <code>stableValue</code> for <code>stableTicks</code> samples (the default overload uses 3). A single match does not pass; an intermediate miss resets the count, and exhausting <code>tickBudget</code> throws <code>ClientObservationTimeout</code>, whose <code>actual</code> contains <code>lastObserved</code>, <code>lastTick</code>, <code>waitedTicks</code>, <code>budgetTicks</code>, <code>stableTicks</code>, <code>consecutiveTicks</code>, and <code>reason</code>. This rejects states that hit briefly and are rolled back by a later vanilla packet, or that only happen to be sampled on one tick. <code>stableTicks &gt;= 2</code> and <code>tickBudget &gt;= stableTicks</code> are required; otherwise argument validation fails.</p>
+<div class="highlight"><pre><span></span><code>./gradlew<span class="w"> </span>:modules:library:runInGameTests<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Ptopology<span class="o">=</span>dedicated<span class="w"> </span>-PtestId<span class="o">=</span>my-mp-block-and-sneak<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Pclients<span class="o">=</span><span class="m">2</span><span class="w"> </span>-PclientMode<span class="o">=</span>headless_client<span class="w"> </span>-PlatticeRendererMods<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--no-configuration-cache<span class="w"> </span>--no-daemon<span class="w"> </span>--console<span class="o">=</span>plain
+</code></pre></div>
+<p><code>-Ptopology=dedicated</code> is mutually exclusive with <code>-Pbackend</code>; the same single-selector rule applies; if <code>-Pclients</code> is passed it must equal the test's declared <code>clients</code> (otherwise <code>CLIENT_COUNT_MISMATCH</code>); <code>-PclientMode</code> defaults to <code>headless_client</code> and also accepts <code>windowed_client</code>. The ready-made multiplayer passing ids in this repository are <code>mp-block-sync</code> and <code>mp-sneak-sync</code>.</p>
+<h2 id="assertions-and-evidence">Assertions and evidence<a class="headerlink" href="#assertions-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Step budget</strong>: <code>step(id, timeoutTicks, action)</code> is bounded by both a game-tick budget and a wall-clock timeout (the larger of <code>timeoutTicks * 250 ms</code> and at least 5 seconds). Timeout interrupts the runner thread, and if the action still does not return the process is force-stopped with <code>Runtime.halt(124)</code>; the step is recorded as <code>TIMEOUT</code>. Do not <code>sleep</code> or wait indefinitely inside a step; use bounded <code>world().tick()</code> loops or multiplayer <code>await</code>. The timeout passed to <code>world().onServerRead</code> is capped by the current step budget.</li>
+<li><strong>Lifecycle budget</strong>: <code>prepare + execute + cleanup</code> has a 600-second wall watchdog, cleanup has a fixed 5-second budget, world readiness has 360 seconds, and each Gradle wrapper child invocation has 1200 seconds. When <code>terminalState</code> is <code>watchdog_terminated</code>, check which phase timed out.</li>
+<li><strong>Assertions</strong>: use <code>assertTrue(label, condition)</code> and <code>assertEquals(label, expected, actual)</code>. Failures are recorded into the step's <code>expected</code> / <code>actual</code> and <code>failure</code>. A passing execution needs at least one step and all steps must be PASS; an empty test fails with <code>EMPTY_TEST</code>.</li>
+<li><strong>Evidence</strong>: <code>capture</code> provides screenshot evidence only and never participates in judging; the report keeps the first screenshot and its metadata. The multiplayer participant facade currently has no screenshot method; client rendering capability is mainly used by single-instance capture.</li>
+<li><strong>Notes</strong>: in single-instance mode, direct <code>useItemOn</code> and similar calls automatically produce <code>SERVER_DIRECT_*</code> notes that list uncovered client prediction, OS input, and real packet sequences. For custom notes use <code>context.reportHandle().note("coverageGap", "server-direct useItemOn does not cover client prediction or rollback")</code>. It creates a <code>TEST_NOTE</code> whose <code>message</code> is <code>key=value</code> and whose <code>omittedCoverage</code> is an empty array, so put the coverage gap in the value text. Notes never affect PASS/FAIL and never replace assertions.</li>
+</ul>
+<h2 id="running-and-reading-results">Running and reading results<a class="headerlink" href="#running-and-reading-results" title="Permanent link">&para;</a></h2>
+<p>Single instance:</p>
+<div class="highlight"><pre><span></span><code>build/reports/lattice-test/&lt;runId&gt;/summary.json                          # schema v1 aggregate
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/report.json   # schema v1 execution
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;backend&gt;/screenshots/   # PNGs from capture
+</code></pre></div>
+<p>Multiplayer:</p>
+<div class="highlight"><pre><span></span><code>build/reports/lattice-test/&lt;runId&gt;/summary.json                                      # schema v2 aggregate
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;topologyRunId&gt;/topology-report.json # schema v2 topology
+build/reports/lattice-test/&lt;runId&gt;/&lt;testIdSlug&gt;/&lt;topologyRunId&gt;/participants/&lt;role&gt;-&lt;index&gt;/report.json
+build/testkit-mp/&lt;runId&gt;/&lt;topologyRunId&gt;/                                          # raw stdout, launch specs, process observations
+</code></pre></div>
+<p>The Gradle task exits 0 only when every planned item is a valid PASS; single-instance failure throws <code>GradleException</code> with the <code>summary.json</code> path, while multiplayer failure throws <code>GradleException</code> with the <code>build/testkit-mp/&lt;runId&gt;/run.json</code> path (and logs <code>TESTKIT_MP_RUN</code>; its <code>summary.json</code> lives under <code>build/reports/lattice-test/&lt;runId&gt;/</code>). <code>summary.json</code> is the run-level aggregate; do not stop at its top-level <code>status</code>:</p>
+<ul>
+<li>In the single-instance <code>summary.json</code>, <code>executionReports[]</code> points at each <code>report.json</code> with <code>status</code>, <code>exitCode</code>, <code>processExitCode</code>, and <code>terminalState</code>; <code>totalCount</code>/<code>passedCount</code>/<code>failedCount</code>/<code>notRunCount</code> are recomputed from referenced reports, and <code>notRunCount</code> is a subset of failed items whose <code>processTermination</code> is <code>not_started</code>.</li>
+<li>In the multiplayer <code>summary.json</code>, <code>topologyReports[]</code> points at <code>topology-report.json</code>; the topology report has <code>expectedCount</code>, <code>passedCount</code>, <code>failedCount</code>, <code>missingCount</code>, <code>notStartedCount</code>, <code>participantReports[]</code>, and <code>failure</code>. On failure, look at <code>failure.originParticipant</code> first for the root cause; other participants are often collateral <code>peer_aborted</code>.</li>
+<li>Each execution/participant report has <code>status</code>, <code>terminalState</code>, <code>exitCode</code>, <code>processExitCode</code>, <code>processTermination</code>, <code>cleanupStatus</code>, <code>summary</code> (<code>stepCount</code>, <code>passedSteps</code>, <code>failedSteps</code>, <code>timedOutSteps</code>, <code>cancelledSteps</code>, <code>firstFailedStepId</code>), <code>result.steps[]</code>, <code>result.failure</code>, <code>screenshots</code>, and <code>notes</code>. Steps contain <code>status</code>, <code>movementMode</code> (<code>input</code>/<code>teleport</code>/<code>none</code>), <code>startTick</code>/<code>endTick</code>, <code>expected</code>/<code>actual</code>, and <code>failure</code>; <code>requestedPos</code>/<code>serverReceivedPos</code>/<code>actualPos</code> hold movement evidence.</li>
+<li>Reports are strict closed-set JSON. Schema v1 and v2 must not be mixed or hand-edited; an invalid report is preserved as <code>report.invalid.json</code>, and a process crash after a PASS candidate preserves the original as <code>report.pre-crash.json</code>.</li>
+</ul>
+<p>Failure triage order:</p>
+<ol>
+<li>Check <code>terminalState</code>: <code>completed</code> means the test body ran (look at steps/assertions); <code>preflight_rejected</code> failed before launch; <code>launch_failed</code> is a host/world-readiness or startup failure; <code>watchdog_terminated</code> is a timeout kill; <code>process_crashed</code> means the process exited non-zero after writing the report; <code>report_validation_failed</code> means the report itself is invalid. Multiplayer also has <code>peer_aborted</code> and <code>session_failed</code>.</li>
+<li>Check <code>phase</code>, <code>code</code>, and <code>message</code> in <code>result.failure</code> (or the participant's <code>result.failure</code>), then <code>expected</code>/<code>actual</code>. A step assertion failure is usually <code>phase=step</code> with <code>code=TEST_FAILURE</code> or a specific prefixed test failure code; the failed step's <code>result.steps[].failure</code> has the same fields.</li>
+<li>Check <code>summary.firstFailedStepId</code> and that step's <code>actual</code>. For multiplayer also check <code>failure.originParticipant</code>, <code>missingCount</code>, and <code>notStartedCount</code> in <code>topology-report.json</code>, plus each participant's <code>terminalState</code>/<code>processTermination</code>.</li>
+<li>For independent review, check <code>notes</code> and raw logs: in single-instance mode the summary's <code>consoleLogPath</code>/<code>clientLogPath</code> are <code>null</code>; multiplayer participant directories copy <code>console.log</code> and the client's <code>client.log</code>, and raw output lives under <code>build/testkit-mp/</code>.</li>
+</ol>
+<h2 id="common-failures">Common failures<a class="headerlink" href="#common-failures" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Missing save or hash mismatch</strong>: fails before the game starts with <code>terminalState=preflight_rejected</code>, <code>result.failure.phase=fixture_preflight</code>, <code>code=fixture_preflight_failed</code>, <code>fixture.status=failed</code>, <code>processTermination=not_started</code>, and no steps. <code>failure.message</code> uses the stable template, for example <code>fixture=&lt;id&gt; stage=preflight expected=sha256:&lt;hash&gt; actual=sha256:&lt;actual&gt; cause=SHA-256 mismatch</code>. A missing directory or <code>fixture.json</code>, <code>allowedTestIds</code>/<code>allowedTags</code> not containing the current test, a <code>minecraftVersion</code> mismatch, a ZIP without root <code>level.dat</code>, or forbidden ZIP entries all end up here. Whenever <code>world.zip</code> changes, update <code>sha256</code>; never work around it by editing the master save.</li>
+<li><strong><code>BackupConfirmScreen</code> not auto-confirmed and timing out</strong>: if the backup confirmation screen appears when the world opens, the host automatically finds the single <code>selectWorld.backupJoinConfirmButton</code> button and presses it, waiting up to 5 seconds for the screen to disappear. Zero or multiple matching buttons report <code>BACKUP_CONFIRM_BUTTON_INVALID</code>; still being on the screen 5 seconds after pressing reports <code>BACKUP_CONFIRM_NOT_DISMISSED</code>; not becoming ready within 360 seconds reports <code>WORLD_READY_TIMEOUT</code>. All are <code>phase=world_ready</code> startup failures (<code>terminalState=launch_failed</code>). Long stalls usually mean a locked window/screen, resource loading not finished, or a resource pack that changed the translation key; check the game log and whether it is really sitting on the welcome/backup screen, then check whether the fixture's <code>experimentalSettings</code> or version triggers the prompt. When the fixture world becomes ready the host also verifies the actual world directory, <code>level.dat</code>, <code>DataVersion</code>, and dimension set, reporting <code>FIXTURE_WORLD_PATH_MISMATCH</code>, <code>FIXTURE_LEVEL_DAT_MISSING</code>, <code>FIXTURE_DATA_VERSION_MISMATCH</code>, or <code>FIXTURE_DIMENSIONS_MISMATCH</code>.</li>
+<li><strong>Iris/Sodium disabled in the submitted child build</strong>: <code>modules/library/build.gradle</code> defaults <code>latticeRendererMods</code> to <code>false</code> whenever <code>lattice.test.id</code> or a test selector is present, so the child build started by <code>runInGameTests</code> does not load Iris/Sodium by default. An explicit <code>-PlatticeRendererMods=true</code> takes precedence and is forwarded by <code>runInGameTests</code>. Report <code>notes</code> record <code>RENDERER_MODS_DISABLED</code> or <code>RENDERER_MODS_ENABLED</code> with <code>omittedCoverage: ["Sodium/Iris 渲染链路未覆盖"]</code>; even when enabled, this MVP chain has not validated the production Sodium/Iris rendering combination. The generic testkit plugin does not know this property; it is the consumer's (library's) own switch. Do not assume renderer mods are loaded in rendering acceptance tests: enable them explicitly and provide compatible Iris/Sodium JARs when needed; keep them off for unrelated tests to reduce launch failure surface.</li>
+<li><strong><code>walkTo</code> does not exist</strong>: <code>TestPlayer</code> has no <code>walkTo</code> or pathfinding method. Position with <code>teleportTo(Vec3)</code>; drive test input with <code>moveToward(Vec3)</code> plus a <code>world().tick()</code> loop and <code>finally { player().stopMoving(); }</code>; aim with <code>lookAt(BlockPos)</code>. <code>moveToward</code> only holds movement keys in the current facing direction and does not avoid obstacles; player movement is reported as <code>movementMode=teleport</code> or <code>input</code>. A compile error saying <code>walkTo</code> does not exist is expected, not a missing dependency.</li>
+<li><strong>Client and server state out of sync</strong>: troubleshoot in this order and do not turn a client assertion green using a server snapshot:</li>
+<li>Find <code>failure.originParticipant</code> and <code>participantReports[]</code> in <code>topology-report.json</code>; inspect the root-cause participant's steps first, not the other members marked <code>peer_aborted</code>.</li>
+<li>Read the failed step's <code>actual</code>. For <code>ClientObservationTimeout</code>, it contains <code>sourceParticipant</code> (must equal the observer itself), <code>worldKind=client</code>, <code>lastObserved</code>, <code>lastTick</code>, <code>waitedTicks</code>/<code>budgetTicks</code>, <code>stableTicks</code>/<code>consecutiveTicks</code>, and <code>reason</code>. A stale <code>lastObserved</code> means the update never arrived or was dropped; <code>reason=tick_budget_exhausted</code> means the tick budget ran out, while <code>wall_clock_limit</code> is the wall-clock fallback.</li>
+<li>Verify the observation came from that client's own <code>ctx.clientWorld()</code> and passed <code>requireLocal(...)</code>. Reading server state or another participant's snapshot does not prove this client saw the change.</li>
+<li>Verify preconditions: is the client chunk loaded (otherwise <code>CLIENT_CHUNK_NOT_LOADED</code>), did the player teleport into reach and receive/select the item, is the dimension the same, and did all participants pass <code>setup</code>/<code>baseline</code> and other barriers in order. If no side receives an update, first check whether the server action step actually ran and passed.</li>
+<li>Confirm <code>-Pclients</code> matches the declaration and every participant declared the capabilities used by its facade; <code>CLIENT_WORLD_READ</code> is client-only and <code>SERVER_*</code> capabilities are server-only. Fix the sync chain or choose a sensible observation budget; do not sleep inside the test or read server state directly.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

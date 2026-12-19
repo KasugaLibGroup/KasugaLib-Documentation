@@ -1,0 +1,3495 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kasugalibgroup.github.io/KasugaLib-Documentation/explanation/testkit/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+          <link rel="alternate" href="../../en/explanation/testkit/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Testkit：两种执行形态、线程桥与多人屏障 - KasugaLibNext 文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#testkit两种执行形态线程桥与多人屏障" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="KasugaLibNext 文档" class="md-header__button md-logo" aria-label="KasugaLibNext 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KasugaLibNext 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testkit：两种执行形态、线程桥与多人屏障
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/explanation/testkit/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KasugaLibNext 文档" class="md-nav__button md-logo" aria-label="KasugaLibNext 文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KasugaLibNext 文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KasugaLibGroup/KasugaLibNext" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLibNext 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    入门
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    入门
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    依赖与运行环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/minimal-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最小示例工程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    指南
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动上手：从空目录到方块动起来
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/guide-content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路径 1：用数据驱动文件来添加内容（组织方式与最佳实践）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/data-driven/guide-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    扩展指南：写 Java 才能做到的事（How-to）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/offline-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离屏输出与多机位渲染
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构建与验证入口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/wardrobe-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    真实素材换装与 MC 装备示例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/anchors.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anchor 与 Minecraft 装备挂接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/camera-animation.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    摄像机控制与动画轨道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cameras.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Player / Free / Fixed Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配置项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册专题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据驱动注册专题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/schema.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动 JSON 格式规范（schema）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-registration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册期 API（JsonTreeBuilder、索引与内容分派）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-extension.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动扩展 API（TypeHandler、BuildContext 与属性解析器）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-diagnostics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动诊断 API（Diagnostics、命令与错误分类）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-driven/api-reload.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动重载 API（含可断言的纯函数面与调用示例）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/effect-rendering.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kasuga 自定义渲染规范
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/effects-and-postfx.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    托管效果与后处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/extensions.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    扩展点目录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/formula/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula 模块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/frame-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MC 最终画面离屏输出
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/fsm.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    状态机与动画剪辑 JSON 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lifecycle.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生命周期与初始化顺序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/minecraft-model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Minecraft 穿搭资源与实例切换 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mmd-ragdoll.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX 与 glTF 布娃娃配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-assembly.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model 组装与穿搭缓存 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model-posing.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通用模型姿态与动画 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/modelling/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelling 模块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-camera-output.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多机位输出契约
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multiplexer.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型变体选择（Multiplexer）参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pbr.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KasugaLib PMX → PBR 转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics、IK 与 ModelTickLoop API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/render-alpha-passes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型材质 Alpha 渲染参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/render-scheduling.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型渲染调度（Render Scheduling）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/rendering-backends.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染后端接入参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shader-dsl.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java Shader DSL 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sidedness.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    侧边模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/skeleton-dynamics.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeleton Dynamics API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/uml-render-framework.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML 渲染 framework 与后端接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/volumetric-clouds.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    天空体积云与积雨云实例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原理与设计
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    原理与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera-animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    摄像机与共享动画时间轴原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-driven-registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据驱动注册原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../effect-rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义渲染管线原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../frame-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最终画面输出原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fsm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分层动画状态机原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mmd-ragdoll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MMD 与 glTF 布娃娃适配原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-subsystems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model 子系统的格式边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiplexer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型变体选择原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../offline-rendering-and-multi-cam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    离屏、多机位与共享输出原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pbr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PMX 风格化 PBR 烘焙原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生物理与姿态管线原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../render-alpha-passes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型材质 Alpha 渲染
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../render-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型可见性与渲染调度原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rendering-backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染模块与图形 API 的边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeleton-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通用骨骼物理、IK 与闭环约束原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线程模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uml-render-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UML 渲染框架与资源所有权原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../volumetric-clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多层体积云渲染原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../meta/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与版本信息
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目与版本信息
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新日志与版本策略
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    版本兼容矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    贡献者文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中英术语对照
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    许可证与再分发
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    已知限制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    迁移指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meta/wardrobe-benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    换装示例验证记录与性能基线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#它解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        它解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#两种执行形态" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种执行形态
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两种执行形态">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#单实例一个客户端-jvm-加内置集成服务端" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单实例：一个客户端 JVM 加内置集成服务端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#多人一个-dedicated-server-加-n-个真实客户端" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多人：一个 dedicated server 加 N 个真实客户端
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么保留双版本而不是把单实例包成-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么保留双版本，而不是把单实例包成 v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#进程与线程模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        进程与线程模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="进程与线程模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#桥接如何排队超时异常回传" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        桥接如何排队、超时、异常回传
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么调用者已在目标线程时直接执行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么调用者已在目标线程时直接执行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么拒绝跨线程同步等待" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么拒绝跨线程同步等待
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#多人拓扑与屏障" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多人拓扑与屏障
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="多人拓扑与屏障">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#阶段" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        阶段
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么按-epoch-对齐而不是要求-tick-数相等" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么按 epoch 对齐，而不是要求 tick 数相等
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么屏障通过不等于状态已同步" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么屏障通过不等于状态已同步
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么-stdio-只做生命周期兜底" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么 stdio 只做生命周期兜底
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#快失败" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        快失败
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#报告与判定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        报告与判定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="报告与判定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#分层" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#通过条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三种收口为什么必须区别对待" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三种收口为什么必须区别对待
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#已知边界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已知边界
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#实现未覆盖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        实现未覆盖
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="testkit两种执行形态线程桥与多人屏障">Testkit：两种执行形态、线程桥与多人屏障<a class="headerlink" href="#testkit两种执行形态线程桥与多人屏障" title="Permanent link">&para;</a></h1>
+<p>testkit 要回答的不是「怎么在 JVM 里跑个断言」，而是「一个测试如何拥有游戏时间、如何证明自己看到的确实是游戏自身的结果」。
+为此它提供两种执行形态：<strong>单实例</strong>（一个客户端 JVM 加内置集成服务端，报告 schema v1）和<strong>多人</strong>（一个 dedicated server 加 N 个真实客户端，报告 schema v2）。
+两种形态共用同一套跨线程桥和 tick 预算语义，但证据来源、拓扑和判定方式不同。</p>
+<h2 id="它解决的问题">它解决的问题<a class="headerlink" href="#它解决的问题" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>业务需求</th>
+<th>系统机制</th>
+<th>可见结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试需要按游戏 tick 推进，而不是按墙钟 sleep</td>
+<td><code>ThreadBridgeRuntime</code> 把回调排进目标 tick 队列，超时按 tick 与墙钟双计</td>
+<td>结果不随机器负载漂移</td>
+</tr>
+<tr>
+<td>同一个用例既要在集成服务端上快速跑，又要在真实专用服上验证</td>
+<td>单实例 <code>ClientServerBackend</code> 与多人 <code>MultiplayerRuntime</code> 两条宿主路径</td>
+<td>快路径与真拓扑各有一套报告</td>
+</tr>
+<tr>
+<td>客户端和服务端代码必须停在同一点比较状态</td>
+<td>多人屏障 <code>Arrive → Commit → CommitSeen → Advance</code></td>
+<td>每个参与者都在同一 epoch 上被释放</td>
+</tr>
+<tr>
+<td>进程崩溃、断连、tick 停滞要立刻失败，而不是等满超时</td>
+<td>心跳、脉冲、连接钩子、launcher 观测四条独立通道</td>
+<td>失败原因直接指向具体参与者</td>
+</tr>
+<tr>
+<td>通过必须能被独立复核</td>
+<td>每台游戏宿主写自己的报告，launcher 只校验与合成</td>
+<td><code>PASS</code> 不是某个进程的一面之词</td>
+</tr>
+</tbody>
+</table>
+<h2 id="两种执行形态">两种执行形态<a class="headerlink" href="#两种执行形态" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>单实例（schema v1）</th>
+<th>多人（schema v2）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拓扑</td>
+<td>一个客户端 JVM，内置集成服务端与其同进程</td>
+<td>一个 dedicated server 加 N 个客户端 JVM</td>
+</tr>
+<tr>
+<td>入口</td>
+<td><code>TestkitMod</code> 在 <code>FMLLoadCompleteEvent</code> 调用 <code>TestProcessHost.arm()</code></td>
+<td><code>MultiplayerMod</code> 在 <code>FMLLoadCompleteEvent</code> 调用 <code>MultiplayerRuntime.arm()</code></td>
+</tr>
+<tr>
+<td>触发条件</td>
+<td>系统属性 <code>lattice.test.*</code> 存在</td>
+<td>系统属性 <code>lattice.mp.topologyRunId</code> 存在</td>
+</tr>
+<tr>
+<td>连接</td>
+<td>内存连接，无真实登录</td>
+<td>真实 TCP，<code>127.0.0.1:port</code>，<code>online-mode=false</code></td>
+</tr>
+<tr>
+<td>报告</td>
+<td><code>report.json</code>（execution）+ <code>summary.json</code>（aggregate）</td>
+<td>每参与者 <code>report.json</code> + <code>topology-report.json</code> + <code>summary.json</code></td>
+</tr>
+<tr>
+<td>编排者</td>
+<td><code>GradleTestTask</code></td>
+<td><code>MultiplayerExecution</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="单实例一个客户端-jvm-加内置集成服务端">单实例：一个客户端 JVM 加内置集成服务端<a class="headerlink" href="#单实例一个客户端-jvm-加内置集成服务端" title="Permanent link">&para;</a></h3>
+<p><code>TestProcessHost</code> 是客户端事件的唯一所有者。它先由系统属性构造 <code>TestLaunchConfig</code>，再在每次客户端 tick 后检查就绪条件：
+客户端世界和玩家存在、集成服务端存在、服务端侧已有对应 <code>ServerPlayer</code>、两侧世界非空、没有界面与 overlay。
+就绪后它先完成 fixture 校验，再在独立线程 <code>lattice-test-runner</code> 上启动 <code>TestRunner</code>，并在同一时刻为这个线程装上 <code>TestLifecycleWatchdog</code>。
+进程退出码就是测试结论：<code>TestRunner</code> 写报告，宿主 <code>System.exit(exit)</code>。</p>
+<p>有三个容易被忽略但必须存在的动作：</p>
+<ul>
+<li><strong>备份确认</strong>：<code>quickPlay</code> 进入未备份世界时原版会弹出 <code>BackupConfirmScreen</code>，宿主只识别唯一一个 <code>selectWorld.backupJoinConfirmButton</code>，按下后 5 秒内必须离开该界面，否则按 <code>WORLD_READY</code> 失败。</li>
+<li><strong>fixture 校验</strong>：世界目录的真实路径、<code>level.dat</code> 的 <code>DataVersion</code>、维度集合三项都必须与启动参数一致；不一致直接失败，不给测试体任何机会在错误世界上跑出「通过」。</li>
+<li><strong>就绪预算</strong>：360 秒内没有就绪世界就算 <code>WORLD_READY_TIMEOUT</code>，因为这个预算覆盖的是资源加载和世界生成，不是测试逻辑。</li>
+</ul>
+<p><code>ClientServerBackend</code> 同时实现 <code>GameOperations</code> 和 <code>ThreadBridgeRuntime.Dispatcher</code>：它持有两个 <code>TickQueue</code>，分别由 <code>ClientTickEvent.Post</code> 和 <code>ServerTickEvent.Post</code> 驱动，并记录各自的 tick 号与心跳时间。
+集成服务端与客户端同进程、共享类加载器，所以服务端逻辑可以从测试线程直接取到 <code>IntegratedServer</code>；这正是单实例能快速跑的原因，也是它无法验证真实网络路径的原因。</p>
+<h3 id="多人一个-dedicated-server-加-n-个真实客户端">多人：一个 dedicated server 加 N 个真实客户端<a class="headerlink" href="#多人一个-dedicated-server-加-n-个真实客户端" title="Permanent link">&para;</a></h3>
+<p>多人形态里没有「测试进程」这一层：每个参与者就是一个被正常启动的游戏 JVM。
+<code>runInGameTests</code> 在发现 <code>-Ptopology=dedicated</code> 时把控制权交给 <code>MultiplayerExecution</code>，后者先通过子构建 <code>exportTestkitMultiplayerLaunch</code> 导出 ModDevGradle 生成的启动脚本，启动 <code>server:0</code>；
+服务器就绪后把真实端口回填进各客户端的 <code>--quickPlayMultiplayer 127.0.0.1:PORT</code> 参数文件，再启动客户端。
+每个 JVM 从 <code>lattice.mp.*</code> 系统属性读出 <code>ParticipantLaunchConfig</code>，加载并校验 <code>META-INF/lattice/test-manifest-v2.json</code>，然后等自己的世界就绪。</p>
+<p>服务端在就绪前要额外确认：世界路径与 <code>DataVersion</code> 匹配、维度集合匹配、出生点所在区块已加载、监听地址是回环地址、连续两个 tick 保持稳定。
+客户端则要确认：不是集成服务端、连接不是内存连接、远端端口等于约定端口、<code>ClientLevel</code> 里确实有本玩家且所在区块已加载。
+这两个检查共同排除了「看起来连上了，其实连的是上一个拓扑的残留进程」这类错误。</p>
+<p>参与者之间的所有状态交换都走 Minecraft 自定义 payload（<code>SessionPayload</code>，协议 <code>testkit-mp/1</code>），而不是某个旁路信道。</p>
+<h3 id="为什么保留双版本而不是把单实例包成-v2">为什么保留双版本，而不是把单实例包成 v2<a class="headerlink" href="#为什么保留双版本而不是把单实例包成-v2" title="Permanent link">&para;</a></h3>
+<p>因为两者能诚实声明的事实不同，强行统一会逼出假证据：</p>
+<ol>
+<li><strong>同进程与真网络测的不是同一件事。</strong> 集成服务端没有登录握手、没有位置确认、没有真实延迟；多人必须真连。把单实例报告包装成 v2，等于为一个没有 roster、没有 commit 的执行伪造 <code>rosterDigest</code> 和 <code>finalCommitId</code>。</li>
+<li><strong>v2 的字段只有在每个参与者都独立存活时才成立。</strong> <code>participant.process.pid</code>、<code>processExitCode</code>、<code>rosterDigest</code>、逐 epoch 的 <code>commitId</code> 都需要「自己的 JVM 自己写、launcher 只能观测不能代写」。单进程拿不到这个结构。</li>
+<li><strong>反方向同样不成立。</strong> 让每个单实例测试都起专用服，会把一个几十秒的用例变成一次完整的服务端加客户端引导，快失败能力也随之变差。</li>
+<li><strong>报告版本和形态绑定，读者才能信任它。</strong> v1 出现的 <code>selectionReason</code>、<code>unrunBackends</code>、<code>declaredCapabilities</code> 描述的是「同一请求里选了哪个后端、哪些没跑」；v2 描述的是一次固定拓扑里谁活着、谁在哪个 epoch 同意了什么。两份文档不做同一件事。</li>
+</ol>
+<p>由此得到一条边界规则：<strong>任何新能力都不许只存在于 v1。</strong> 新的可观测能力要么能在 v2 的参与者报告里表达，要么必须在 v1 报告里以 <code>notes</code> 的 <code>omittedCoverage</code> 形式显式记录「未覆盖」，并说明原因。
+当前实现里存在两处已知的不对称：截图与逻辑键鼠输入只有单实例路径，客户端世界观察与网络屏障只有多人路径。
+它们不是静默成功：单实例专属能力在多人侧被 <code>ROLE_API_NOT_AVAILABLE</code> 拒绝，多人专属能力则在 v1 的封闭能力集合里根本不存在（<code>ReportModels.TEST_CAPABILITIES</code> 没有 <code>CLIENT_WORLD_READ</code> 与 <code>NETWORK_BARRIER</code>）。
+需要说明的是，这条规则目前靠报告约定与拒绝路径执行，<strong>没有任何编译期或运行期断言能阻止有人只在 v1 加能力</strong>（实现未覆盖）。</p>
+<h2 id="进程与线程模型">进程与线程模型<a class="headerlink" href="#进程与线程模型" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>线程</th>
+<th>所有者</th>
+<th>职责</th>
+<th>不应做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>client thread</td>
+<td>Minecraft 主循环</td>
+<td>客户端 tick、输入注入、帧读取</td>
+<td>阻塞等待服务端 tick</td>
+</tr>
+<tr>
+<td>server thread</td>
+<td>集成服务端或 dedicated server</td>
+<td>服务端 tick、世界权威状态</td>
+<td>同步等待客户端 tick</td>
+</tr>
+<tr>
+<td>testkit runner</td>
+<td><code>TestProcessHost</code> / <code>MultiplayerRuntime</code> 创建</td>
+<td>执行用例体、写报告</td>
+<td>直接读写世界对象</td>
+</tr>
+<tr>
+<td>各 watchdogs</td>
+<td>独立守护线程</td>
+<td>就绪、生命周期、清理、桥接心跳</td>
+<td>推进游戏状态</td>
+</tr>
+</tbody>
+</table>
+<p>测试体永远跑在 runner 线程上，通过 <code>ThreadBridge</code> 才能进入游戏线程。这是全部设计的起点：游戏对象只在它自己的 tick 线程上被访问。</p>
+<h3 id="桥接如何排队超时异常回传">桥接如何排队、超时、异常回传<a class="headerlink" href="#桥接如何排队超时异常回传" title="Permanent link">&para;</a></h3>
+<p><code>ThreadBridgeRuntime.call(target, action, timeoutTicks)</code> 的处理顺序是：</p>
+<ol>
+<li>取 dispatcher，检查是否已关闭（<code>acceptsSubmissions</code>）。</li>
+<li>如果调用者已经在目标线程上（<code>currentTarget</code> 或 <code>isTargetThread</code>），<strong>直接执行</strong> <code>action</code>。</li>
+<li>否则拒绝跨线程同步等待（见下）。</li>
+<li>计算 <code>deadlineTick = startTick + timeoutTicks</code>，把任务提交到目标 <code>TickQueue</code>，然后等待 future。</li>
+</ol>
+<p><code>TickQueue</code> 只在该 tick 线程上被排空：一次性任务按 FIFO 执行，重复任务在每个 tick 跑一次并递减剩余次数；任何任务在 <code>tick &gt; deadline</code> 时都会被以 <code>TIMEOUT: callback missed target tick deadline</code> 失败，而不是无限期挂着。
+等待侧还有一个 50 ms 周期的监控线程，负责三种提前失败：dispatcher 已关闭（<code>TargetThreadUnavailable("Test host is closed")</code>）、目标心跳 2 秒没前进（<code>TargetThreadUnavailable("... heartbeat did not advance for 2 seconds")</code>）、墙钟超过 <code>max(5s, ticks × 250ms)</code>（<code>TestTimeout</code>）。
+取消时它调用 <code>dispatcher.onWaitCancelled(target)</code>，单实例实现会借此释放仍按下的按键与鼠标按钮——否则一次超时会把「按住 W」泄漏到下一个 step。</p>
+<p>异常通过 future 原样回传：<code>ExecutionException</code> 的 cause 被解包后重新抛出，<code>Error</code> 保持 <code>Error</code>，其余包成 <code>RuntimeException</code>。
+因此测试体看到的失败类型与在目标线程上抛出的完全一致，报告里也能保留原始堆栈。</p>
+<h3 id="为什么调用者已在目标线程时直接执行">为什么调用者已在目标线程时直接执行<a class="headerlink" href="#为什么调用者已在目标线程时直接执行" title="Permanent link">&para;</a></h3>
+<p>因为 tick 线程是单线程的。如果调用者本身就在客户端 tick 里，把任务排进客户端队列意味着它要等「下一次 tick 排空队列」——而它自己正阻塞着当前 tick，队列永远排不空。
+直接执行既避免了这次自锁，也符合语义：调用者要的「在客户端线程上做这件事」，此刻就已经成立了。</p>
+<h3 id="为什么拒绝跨线程同步等待">为什么拒绝跨线程同步等待<a class="headerlink" href="#为什么拒绝跨线程同步等待" title="Permanent link">&para;</a></h3>
+<p><code>rejectCrossWait</code> 在发现「当前线程已经在另一个目标线程上，却要同步等待本目标」时立刻抛 <code>CrossThreadWaitRejected</code>，<code>ticks()</code> 在目标线程上更是无条件拒绝。
+原因是死锁方向是双向的：客户端线程等服务器 tick，而服务器 tick 又要等客户端发完包，两者互等；反过来同理。
+这类等待如果放行，症状会是超时而不是确定性失败，排查成本远高于直接拒绝。<strong>同步等待只在测试线程到游戏线程这一个方向上允许。</strong></p>
+<p>关闭同样有明确预算：<code>ClientServerBackend.close()</code> 关闭两个队列、取消未完成任务、等待 drain 完成，最多 2 秒；超时则记录 <code>BRIDGE_DRAIN_TIMEOUT</code> 并把退出码改成失败，不会假装干净退出。</p>
+<h2 id="多人拓扑与屏障">多人拓扑与屏障<a class="headerlink" href="#多人拓扑与屏障" title="Permanent link">&para;</a></h2>
+<p><code>testkit-mp/1</code> 的消息种类是封闭的：<code>HELLO</code>、<code>START</code>、<code>PULSE</code>、<code>ARRIVE</code>、<code>RELEASE</code>、<code>ACK</code>、<code>ADVANCE</code>、<code>DONE</code>、<code>FINAL_COMMIT</code>、<code>ABORT</code>。
+每条消息都带 <code>protocol</code>、<code>runId</code>、<code>topologyRunId</code>、<code>testId</code>、<code>manifestDigest</code>、<code>generation</code>、<code>sessionToken</code>、发送者 <code>participant</code>，以及可选的 <code>rosterDigest</code>。
+接收侧逐项校验，任何不匹配都是 <code>SESSION_IDENTITY_OR_VERSION_MISMATCH</code>、<code>SESSION_TOKEN_MISMATCH</code>、<code>PARTICIPANT_CONNECTION_MISMATCH</code> 或 <code>ROSTER_DIGEST_MISMATCH</code>，直接 abort。
+之所以要这么多冗余字段：多个 JVM 可能共享端口、共享磁盘、共享上一次运行的残留进程，令牌与摘要是不依赖时间的身份。</p>
+<h3 id="阶段">阶段<a class="headerlink" href="#阶段" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发起方</th>
+<th>服务端 <code>SessionCoordinator</code> 的反应</th>
+<th>参与者本地动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READY</code> / <code>HELLO</code></td>
+<td>每个参与者</td>
+<td>记录 <code>ParticipantId → UUID</code>，成员齐了发 <code>START</code></td>
+<td>校验 roster 与摘要，绑定各参与者 UUID，启动 runner</td>
+</tr>
+<tr>
+<td>Arrive（<code>ARRIVE</code>）</td>
+<td>到达屏障的参与者</td>
+<td>集齐全部到达后生成 <code>commitId</code>，广播 <code>RELEASE</code></td>
+<td>记本地到达 tick</td>
+</tr>
+<tr>
+<td>Commit（<code>RELEASE</code>）</td>
+<td>服务端</td>
+<td>记录该代提交号，等待全部确认</td>
+<td>记 <code>commitId</code>、<code>commitTick</code>、<code>commitServerTick</code>，回 <code>ACK</code></td>
+</tr>
+<tr>
+<td>CommitSeen（<code>ACK</code>）</td>
+<td>参与者</td>
+<td>收齐 <code>ACK</code> 后写 <code>committed[epoch]</code>、<code>epoch++</code>、清空到达与确认集合，广播 <code>ADVANCE</code></td>
+<td>只记录已看到的提交号</td>
+</tr>
+<tr>
+<td>Advance（<code>ADVANCE</code>）</td>
+<td>服务端</td>
+<td>继续下一个屏障</td>
+<td>校验提交号一致，完成屏障 future，<code>localEpoch++</code></td>
+</tr>
+<tr>
+<td><code>DONE</code> → <code>FINAL_COMMIT</code></td>
+<td>全部参与者</td>
+<td>所有 epoch 完成后生成最终提交号</td>
+<td>写候选报告</td>
+</tr>
+</tbody>
+</table>
+<p><code>SessionCoordinator</code> 是纯状态机，不依赖 Minecraft 也不依赖传输：它只在服务端 tick 上被调用，并且对重复到达（<code>at &lt; epoch</code> 且 barrier 名一致）幂等返回，这样一次重放不会破坏 epoch。</p>
+<h3 id="为什么按-epoch-对齐而不是要求-tick-数相等">为什么按 epoch 对齐，而不是要求 tick 数相等<a class="headerlink" href="#为什么按-epoch-对齐而不是要求-tick-数相等" title="Permanent link">&para;</a></h3>
+<p>参与者是独立的 JVM，tick 节奏、加载时间、GC 停顿全都不一样，要求「所有人第 137 tick 到达」既不可实现也没有意义。
+epoch + barrier 名构成逻辑对齐点：同一 epoch 只认一个屏障，所有人必须报同一个名字，服务端在集齐后给这一代发唯一的 <code>commitId</code>。
+tick 号只作为证据被记录下来——<code>localArriveTick</code>、<code>localCommitTick</code>、<code>commitServerTick</code>——用来解释「谁慢了多少」，而不是判定通过与否。
+但 <code>commitServerTick</code> 会被跨参与者比对：它来自服务端一次 <code>ADVANCE</code> 的同一个 tick，所以它相等是拓扑对齐的强证据；本地 tick 相等则从来不是要求。</p>
+<h3 id="为什么屏障通过不等于状态已同步">为什么屏障通过不等于状态已同步<a class="headerlink" href="#为什么屏障通过不等于状态已同步" title="Permanent link">&para;</a></h3>
+<p>屏障保证的是「每个参与者都执行到了这段代码」，不保证「客户端已经收到服务端在这一刻之前发出的状态」。
+客户端状态要经过网络包、区块加载、实体追踪，屏障通过的下一 tick 完全可能还是旧值。
+所以客户端侧的观察全部是条件等待：<code>TestClientWorld.awaitBlock</code> 与 <code>TestClientPlayerObserver.await</code> 用 <code>StableObservation</code> 要求<strong>连续 N 个互不相同的 tick 上状态相等</strong>（默认 <code>stableTicks = 3</code>），并在 tick 预算耗尽时抛 <code>ClientObservationTimeout</code>，附上最后样本、已等待 tick 数与实际连续稳定次数。
+「时间相等」被刻意排除在稳定判定之外：同一次 tick 内重复采样同一对象不算稳定。</p>
+<h3 id="为什么-stdio-只做生命周期兜底">为什么 stdio 只做生命周期兜底<a class="headerlink" href="#为什么-stdio-只做生命周期兜底" title="Permanent link">&para;</a></h3>
+<p>stdin 上只有三个动作：<code>ABORT &lt;participant&gt;</code>、<code>PREPARE_SHUTDOWN</code>、<code>SHUTDOWN</code>（服务端走 <code>testkit_mp</code> 控制台命令，客户端走控制行读取），全部是「关或杀」。
+stdout 上只写 <code>TESTKIT_MP {json}</code> 事件（<code>BOOT</code>、<code>READY</code>、<code>PULSE</code>、<code>SESSION_START</code>、<code>BARRIER_*</code>、<code>DONE</code>、<code>CANDIDATE_WRITTEN</code>、<code>CLOSING</code>、<code>SHUTDOWN</code>、<code>FAIL</code>），供 launcher 记账和拼证据。
+被测状态从不走这两条通道：它们没有相对 Netty 的排序保证，也没有背压，日志被截断或被缓冲时无法判断是「没发生」还是「没打印」。
+状态必须和 mod 自己用的那条连接一起排序，否则屏障顺序就失去了意义。</p>
+<h2 id="快失败">快失败<a class="headerlink" href="#快失败" title="Permanent link">&para;</a></h2>
+<p>四类故障各有独立检测点，且都带「谁坏了」这一信息：</p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>检测位置</th>
+<th>判据</th>
+<th>传播</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进程退出</td>
+<td>launcher <code>process.onExit()</code></td>
+<td>任何非预期退出码</td>
+<td><code>PROCESS_EXIT</code> 事件，成为 <code>group.failure</code>，报告按 <code>process_crashed</code> / <code>peer_aborted</code> 收口</td>
+</tr>
+<tr>
+<td>连接断开</td>
+<td><code>channelInactive</code> 管线钩子、客户端连接检查</td>
+<td>未处于关闭流程</td>
+<td><code>CONNECTION_DISCONNECTED</code> → abort 广播</td>
+</tr>
+<tr>
+<td>tick 停滞</td>
+<td><code>MultiplayerRuntime.monitor()</code></td>
+<td>自身 tick 2 秒未前进（<code>TARGET_TICK_STALLED</code>）；对端上报的 tick 2 秒未变（<code>PARTICIPANT_TICK_STALLED</code>）</td>
+<td>立即 abort，不等待屏障超时</td>
+</tr>
+<tr>
+<td>心跳中断</td>
+<td>同上，以及 launcher 侧脉冲表</td>
+<td>250 ms 一次脉冲，2 秒未收到（<code>PULSE_INTERRUPTED</code>）</td>
+<td>abort 广播，launcher 同步判失败</td>
+</tr>
+</tbody>
+</table>
+<p>单实例侧对应的是桥接心跳 2 秒、就绪 360 秒、生命周期 600 秒、清理 5 秒、单 step <code>max(5s, ticks × 250ms)</code>。
+多人侧还有：HELLO 30 秒、屏障墙钟 60 秒（<code>SessionCoordinator</code> 的 deadline 只在该 epoch 第一次 <code>arrive</code> 时起算，避免无人到达时永远不超时）、<code>FINAL_COMMIT</code> 60 秒、launcher 的 <code>PREPARE_SHUTDOWN</code> 之后 30 秒、abort 后 1.5 秒强杀、编译 1200 秒、整个拓扑 1800 秒。</p>
+<p>这些数字是取舍，不是物理常数：250 ms 的脉冲间隔决定失败发现的下界，2 秒的停滞阈值要在「够快到不浪费 CI 时间」和「够宽容以跨过 GC 与区块加载」之间取中，5 秒的清理预算要覆盖正常 <code>cleanup()</code> 又要防止挂死进程污染后续用例。
+改动这些值等于改变 CI 的失败模式，应该在评审里当设计变更对待。</p>
+<h2 id="报告与判定">报告与判定<a class="headerlink" href="#报告与判定" title="Permanent link">&para;</a></h2>
+<h3 id="分层">分层<a class="headerlink" href="#分层" title="Permanent link">&para;</a></h3>
+<p>schema v1（单实例）分两层：</p>
+<ul>
+<li><strong>execution</strong>：游戏宿主写自己的 <code>report.json</code>，包含 <code>testId</code>、<code>backend</code>/<code>selectedBackend</code>/<code>declaredBackends</code>、<code>requestedBackend</code>、<code>selectionReason</code>、<code>unrunBackends</code>、<code>declaredCapabilities</code>/<code>backendCapabilities</code>、<code>environment</code>、<code>fixture</code>、<code>cleanupStatus</code>、<code>summary</code>、<code>result.steps</code>、<code>screenshots</code>、<code>notes</code>。</li>
+<li><strong>aggregate</strong>：<code>GradleTestTask</code> 写 <code>summary.json</code>，只做引用与计数，并通过 <code>TestkitReport.validateAggregate</code> 断言「每条计划项恰好一份引用」「计数与引用一致」。</li>
+</ul>
+<p>schema v2（多人）分三层：</p>
+<ul>
+<li><strong>participant</strong>：每个游戏 JVM 写候选报告，<code>reportOrigin = game_host</code>，带 <code>rosterDigest</code>、<code>session.barriers[]</code>、<code>session.finalCommitId</code>、<code>process.pid</code>。</li>
+<li><strong>topology</strong>：每个测试组一份 <code>topology-report.json</code>，携带 <code>participantReports</code> 引用、<code>missingCount</code>、<code>notStartedCount</code>、<code>finalCommitId</code>、<code>rosterDigest</code>。</li>
+<li><strong>aggregate</strong>：一次运行一份 <code>summary.json</code>，引用所有 topology。</li>
+</ul>
+<p>launcher 从不代写参与者的步骤或判定。它做三件事：用自己持有的启动计划校验候选报告的身份（<code>ReportV2.identity</code>）、用实际观测到的 PID/UUID/fixture 交叉验证、补上只有它能知道的字段（<code>processExitCode</code>、<code>processTermination</code>、<code>durationMs</code>、复制的 <code>console.log</code>/<code>client.log</code>）。</p>
+<h3 id="通过条件">通过条件<a class="headerlink" href="#通过条件" title="Permanent link">&para;</a></h3>
+<p>单实例的 PASS 需要同时满足：宿主报告 <code>status = PASS</code>、<code>terminalState = completed</code>、至少一个 step 且全部 PASS、<code>cleanupStatus = completed</code>、无 failure、<code>exitCode = 0</code>，以及 launcher <strong>观测到</strong>退出码为 0。
+最后一条由 <code>reconcile</code> 强制：宿主写了 PASS 但进程以非零退出，launcher 会把原报告另存为 <code>report.pre-crash.json</code>，再用合成报告覆盖为 <code>process_crashed</code>。</p>
+<p>多人的 PASS 需要：N+1 份参与者报告全部 <code>PASS</code> 且 <code>reportOrigin = game_host</code>、<code>missingCount = 0</code>、<code>notStartedCount = 0</code>、所有参与者 <code>finalCommitId</code> 相同、<code>rosterDigest</code> 相同、每个 epoch 的 <code>commitId</code> 与 <code>commitServerTick</code> 跨参与者相同，再加上 launcher 侧的退出码全为 0、关闭顺序最后一个必须是 <code>server:0</code>、关闭确认齐全。</p>
+<p>为什么必须是「N+1 份原始报告 + 同一 finalCommitId」：</p>
+<ul>
+<li>只有写出报告的进程才能声明「我看到了」。launcher 无法替客户端说它看见了什么，也无法替服务端说它收到了谁的 <code>ACK</code>。</li>
+<li><code>finalCommitId</code> 是一次会话最后一代提交的编号。如果各参与者各自 PASS 但来自不同代次，拼起来只是 N 份互不相关的成功，而不是一次成功的多人执行。</li>
+<li><code>rosterDigest</code> 固定了「这一代里谁是谁」，防止跨运行、跨拓扑复用旧报告。</li>
+</ul>
+<h3 id="三种收口为什么必须区别对待">三种收口为什么必须区别对待<a class="headerlink" href="#三种收口为什么必须区别对待" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>证据处理</th>
+<th>终态</th>
+<th>为什么要分开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺成员</td>
+<td>launcher 为该成员合成报告，<code>reportOrigin = launcher_synthetic</code>，<code>processTermination = not_started</code></td>
+<td><code>preflight_rejected</code> / <code>session_failed</code>，计入 <code>missingCount</code></td>
+<td>这个成员从未运行，任何步骤证据都不存在；和「运行过但失败」混在一起会掩盖配置或启动问题</td>
+</tr>
+<tr>
+<td>坏报告</td>
+<td>原文件另存 <code>report.invalid.json</code>（保留观察到的 <code>schemaVersion</code> 与解析错误），合成 <code>report_validation_failed</code></td>
+<td><code>report_validation_failed</code></td>
+<td>说明宿主跑完了但交出的证据不可信；混进普通失败会让报告格式回归被当成测试逻辑失败</td>
+</tr>
+<tr>
+<td>PASS 后崩溃</td>
+<td>原 PASS 报告另存 <code>report.pre-crash.json</code>，状态改写为 <code>FAIL</code></td>
+<td><code>process_crashed</code>；若是被同伴请求中止则 <code>peer_aborted</code></td>
+<td>判定发生在进程存活期间，崩溃发生在判定之后；两者都要保留，否则无法区分「测试错了」和「测试对了但进程不干净」</td>
+</tr>
+</tbody>
+</table>
+<p>单实例侧的对应关系是 <code>host_report_missing</code>（进程非零退出且没交报告）、<code>report_missing</code>（正常退出却没报告）、<code>report_invalid</code>（存在但校验失败）和 <code>passedThenCrashed</code>。规则一致：<strong>判定永远以「宿主自述」加「launcher 实测」两条独立证据为准，缺一条就不能 PASS。</strong></p>
+<h2 id="已知边界">已知边界<a class="headerlink" href="#已知边界" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>不做寻路。</strong> <code>moveToward</code> 只把方向换算成前进/后退/左右按键的状态，实际位移由原版移动逻辑决定。测试需要精确位置时用 <code>teleport</code>（并等待位置确认），不是让测试自己算路径。</li>
+<li><strong>客户端观察只读自己的世界。</strong> <code>TestClientWorld</code> 读 <code>client.level</code>，不向服务端发查询；服务端侧的 <code>DedicatedPlayerBackend</code> 也无法观测任何客户端状态。想比较「客户端看到什么」和「服务端是什么」，必须在两侧各取一份并显式比对。</li>
+<li><strong>服务端直调会丢掉客户端侧校验。</strong> <code>useItemOn</code>、<code>useItem</code>、<code>attack</code>、<code>interactEntity</code> 这类操作若直接在服务端执行，就绕过了客户端预测、真实操作系统输入与真实包序列，<code>omittedCoverage</code> 会记下 <code>CLIENT_BLOCK_PREDICTION</code>、<code>CLIENT_OS_INPUT</code>、<code>REAL_USE_ITEM_ON_PACKET_SEQUENCE</code> 等项。它验证的是服务端规则，不是完整玩家链路。</li>
+<li><strong>渲染模组在测试运行里默认关闭。</strong> <code>library</code> 的 <code>localRuntime</code> 只有在没有 testkit 选择器（<code>lattice.test.id</code> 等）或显式 <code>-PlatticeRendererMods=true</code> 时才把 Iris/Sodium 放进运行时；关闭时合成 note 记为 <code>RENDERER_MODS_DISABLED</code>，宿主侧再按实际加载情况补一条 <code>RENDERER_MODS_ENABLED</code>/<code>_DISABLED</code>。这意味着 <code>PASS</code> 不代表生产 Sodium/Iris 渲染链路已验证；需要覆盖那条链路时得显式打开并接受它自身的不稳定性。</li>
+<li><strong>N ≥ 3 与并行组的资源约束是物理的。</strong> 每个参与者 JVM 默认 <code>-Xmx2G</code>，Gradle launcher 还要常驻；拓扑之间是<strong>串行</strong>执行（<code>MultiplayerExecution</code> 一次只跑一个 group），参与者之间才并行。N 增大时内存、CPU 和端口/世界目录的争用同步增长，所以 N 的实际上限由机器决定，而不是协议决定；协议本身只要求 roster 恰好是 <code>server:0</code> 加 <code>client:0..N-1</code>。</li>
+<li><strong>窗口模式与无头模式共用同一条宿主路径。</strong> 差别只在 ModDevGradle 启动参数（<code>lattice.headless=hidden</code> 等），报告里的 <code>backend</code>/<code>selectedBackend</code> 会如实记录；这也意味着「无头通过」不能自动推广到「有窗口通过」。</li>
+</ul>
+<h2 id="实现未覆盖">实现未覆盖<a class="headerlink" href="#实现未覆盖" title="Permanent link">&para;</a></h2>
+<p>以下内容在代码里能读到约定或拒绝路径，但没有对应机制，不应被当作已实现：</p>
+<ul>
+<li>「新能力不许只存在于 v1」没有强制手段：截图（<code>capture</code>）与逻辑键鼠输入目前只在单实例后端有实现，多人侧没有等价物，也没有编译期或运行期断言阻止继续只在 v1 增加能力。</li>
+<li>多人的 <code>screenshots</code> 字段：<code>ReportV2</code> 的 participant schema 保留了这个字段，但没有任何多人后端会填它。</li>
+<li>屏障期间的世界状态同步：屏障只对齐执行点，不传输或快照世界状态；跨参与者比较状态必须依靠各自的观察与显式断言。</li>
+<li>并行拓扑组：<code>MultiplayerExecution</code> 的注释写的是「串行拓扑、并发参与者」，没有实现同时运行多个 group。</li>
+<li>客户端设置、资源重载与光影能力只在单实例形态提供：<code>TestCapability.CLIENT_SETTINGS</code>、<code>RESOURCE_RELOAD</code>、<code>SHADERS</code> 由 <code>TestClient</code>（<code>TestSettings</code> / <code>TestResources</code> / <code>TestShaders</code>）实现，通过 <code>ClientServerBackend</code> 的客户端线程桥读写 <code>Options</code>、触发 <code>Minecraft.reloadResourcePacks()</code> 并等待完成、以反射调用可选的 Iris API。多人形态的 <code>ParticipantCapability</code> 保留了同名枚举值，但不在 <code>SERVER_NAMES</code> / <code>CLIENT_NAMES</code> 策略内，也在 <code>ReportV2</code> 的参与者能力集合之外，因此多人测试声明它们会在注解处理/启动校验阶段被 <code>ROLE_CAPABILITY_NOT_AVAILABLE</code> 拒绝，不会静默通过。Iris 是可选运行时依赖（<code>-PlatticeRendererMods=true</code>），缺失时 <code>state()</code> 返回 <code>available=false</code>，<code>setEnabled</code> 给出 <code>SHADERS_UNAVAILABLE</code>。</li>
+<li>设置与光影的恢复不是自动的：<code>TestSettings.restore()</code> / <code>TestShaders.restore()</code> 由测试显式调用；每个测试 run 的 <code>gameDirectory</code> 虽已隔离，同一 run 内后续步骤仍会看到修改后的选项与光影开关。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
